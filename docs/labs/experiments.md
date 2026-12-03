@@ -121,6 +121,22 @@ The 20 sentences, by their line in that revision:
 | 19 | 278 | A source count cannot certify completeness for unpublished work, private searches, or the … |
 | 20 | 287 | Reproducing the BCWW witness is a check on signs and labelling before interpreting a search for … |
 
+### Third correction, 2026-12-02 (after the review's third round)
+
+- **One sentence had been counted twice.** On line 204 of the pinned revision a source id sits
+  inside a sentence that also ends with ids. Counting each sentence once gives **99 units**, not
+  100. With `round(k · 99 / 20)`, 18 of the 20 selections are unchanged and two entries of the
+  table above are replaced:
+
+  | # | Line | Sentence |
+  | --- | --- | --- |
+  | 9 | 204 | The paper that proves the five-party precursor does not itself discuss the obstruction: this account is *my reading*, and the problem record states the gap. (the whole sentence, not its first half) |
+  | 10 | 209 | Ibinson–Linden–Winter quantify the gap from exact Markov states; relative entropy of recovery also fails as a proposed general lower bound on CMI. (replaces line 208) |
+
+- Sentence 9 was checked whole by the third checker: supported. Sentence 10 was checked by the
+  second checker and again by the outside reviewer, against both cited sources: supported.
+- **`C0-1`: worked**, on these 20 sentences: 20 supported, none contradicted. `G1` is open on it.
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a

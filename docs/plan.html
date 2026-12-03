@@ -127,7 +127,7 @@
 <p>Take every entropy pattern that states can reach or approach. That set is a convex cone. Therefore, if one corner is shown to be out of reach even in the limit, a law that cuts it off must exist. We do not have to find the law first.</p>
 <ol class="route">
   <li><strong>Measure the stability curve.</strong> At R7 two quantities are exactly zero and a third, the <span data-tip="I(C:AB) minus I(C:D) minus I(A:B|D). It is at most zero whenever the two Markov defects are exactly zero (Majenz, Theorem 2.9), and it equals 2 at the corner R7." tabindex="0">gap</span>, is large. For real states, how large can the gap be when the two <span data-tip="I(A:C|B) and I(B:C|A): two conditional mutual informations. Both vanish at the corner." tabindex="0">defects</span> are small? A <span data-tip="A public submission to an open-problems site on 2 December 2026 fits a related curve on its own axes: the raw gain against the sum of all three penalties, growing like the 0.70 power, for four qubits with a four-level purifier. Our curve uses different axes, so that exponent is not ours to quote." tabindex="0">related measurement</span> appeared on 2 December 2026, at one size and on different axes. This curve, and how it changes with size, is not published.</li>
-  <li><strong>Read the curve.</strong> If it holds still as the systems grow, a stability bound looks true. If it climbs, that alone decides nothing: curves can rise with size and still sit under one bound. What rules a bound out is a run of states whose defects go to zero while the gap stays away from zero.</li>
+  <li><strong>Read the curve.</strong> If it holds still as the systems grow, a stability bound looks true. If it climbs, that alone decides nothing: curves can rise with size and still sit under one bound. What rules a bound out is a run of states whose defects go to zero while the gap stays above a fixed positive number, both measured against the size of the state.</li>
   <li><strong>Prove the bound, or build the states.</strong> Whichever the curve points to. Lean checks every step.</li>
   <li><strong>Conclude.</strong> One bound, the same at every size, that goes to zero with the defects excludes R7, and a law exists. States that close in on both corners show none does.</li>
 </ol>
@@ -136,7 +136,7 @@
 <table>
   <tr><th>The curve…</th><th>Means</th><th>Next lab</th></tr>
   <tr><td>holds still across sizes 2, 3, 4</td><td>a stability bound is plausible</td><td>ideas for a proof, attacked and then formalized</td></tr>
-  <tr><td>climbs with size</td><td>not decided: a rising curve can still sit under one bound</td><td>go to larger sizes, and look for states whose defects vanish while the gap does not</td></tr>
+  <tr><td>climbs with size</td><td>not decided: a rising curve can still sit under one bound</td><td>go to larger sizes, and look for states whose defects vanish while the gap stays above a fixed positive number</td></tr>
   <tr><td>is too noisy to read</td><td>the measurement is not good enough</td><td>fix the measurement, change nothing else</td></tr>
 </table>
 
