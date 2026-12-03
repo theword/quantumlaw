@@ -1,0 +1,8 @@
+.DS_Store
+.lake/
+build/
+__pycache__/
+.venv/
+.env
+.env.*
+*.env
