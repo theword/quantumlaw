@@ -34,7 +34,9 @@ new.
     dimension up to 16 it never came closer to either corner than the best stabilizer state. Its
     author marks these as outside the claim, and they say nothing about large dimensions.
   - The survey's figures for those distances match the frozen version. The dimensions tried were
-    wider than the survey said, and the survey now lists them.
+    wider than the survey said, and the survey now lists them. The author reports an independent
+    review before the freeze, so "unreviewed" in the entry below now means: no journal peer
+    review.
 - **The site's Lean statement was not found.** The problem's public record says it is checked by a
   Lean statement, and the submission says that statement covers only the branch "no new law". The
   Lean file is not in the three public repositories searched today, so it has not been read.

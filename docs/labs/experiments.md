@@ -210,6 +210,23 @@ of an analytic entropy bound is weeks of work even after the mathematics is righ
 would settle the open problem. For `F2-5`: one outside researcher is working on this problem
 in public this week and the tools are now widely available, but that work reports no proof route.
 
+### Amendments, 2026-12-03 (after review, before any route was written)
+
+- **`C2-1`: `worked` comes first.** A route that has passed its attack counts for `worked` when
+  what remains of it is any of: nothing (the route is complete); only `finite` steps, each written
+  as an exact obligation ready for the referee; or `open` steps written exactly, at least one of
+  which has survived a stress test that could have refuted it. `failed` applies only when no
+  route meets that.
+- **`F2-1` and `F2-3`: the class must make stability do work.** The class must also contain a
+  state with `Ing < 0`. This was the intent of "not classical, not stabilizer and not Gaussian",
+  so the probabilities stand. The baseline it excludes: for states `ρ_ABC ⊗ ρ_D`, with `ABC` as
+  quantum as one likes, `Ing = I(A:B|C) ≥ 0` by strong subadditivity, so `f = 0` works and nothing
+  has been shown.
+- **`F2-4` scores acceptance of `T1`, which is less than the definition of done.** After the
+  referee accepts `T1`, the exclusion of R7 that follows from it, the second kernel and a
+  person's reading of the statement (`AGENTS.md`, Definition of done) still remain. The words
+  "would settle the open problem" in the reasons above mean the mathematics, not the lab's bar.
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a
