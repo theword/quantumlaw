@@ -29,5 +29,6 @@ As of 2026-12-02, after `lab-0`. Rewritten at the end of every lab. Read this fi
 
 `lab-1`: for local dimensions 2, 3 and 4, how large can the Linden–Winter gap be for a given size
 of the two Markov defects, and does that curve move as the dimension grows? A curve that holds
-still points to a provable stability bound. A curve that climbs says no bound holds at every
-dimension; the full distance to R7, measured beside it, says whether states approach the corner.
+still points to a provable stability bound. A curve that climbs decides nothing by itself: rising
+curves can sit under one bound. Uniform stability fails only if some sequence of states has
+normalized defects tending to zero while its normalized gap stays bounded away from zero.

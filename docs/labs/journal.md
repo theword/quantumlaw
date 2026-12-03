@@ -55,10 +55,14 @@ new.
     direct calculation here at `ε` from 0.1 down to 0.001 agrees: the ratio of gap to defects grows
     from 3 to 250.
   - **The same public submission already holds two measurements this lab had planned as firsts:**
-    distances to both unreachable corners for local dimensions up to 4 (never below the best
-    stabilizer value, 1/9, for the first; never below 1/14 for the second), and a first stability
-    exponent, gap ≈ defect^0.70, for four qubits with a four-level purifier. It is unreviewed, and
-    it does not address how either changes with dimension, a stability bound, or a proof.
+    distances to both unreachable corners for local dimensions up to 4 (best reported: 1/9 for the
+    first, equal to its stabilizer baseline; 0.0699 for the second, at dimensions (3,3,3,3,3),
+    against a stabilizer baseline of 1/17), and a fit on related but different axes: the raw gain
+    `I(C:AB) − I(C:D)` against the sum of all three penalties grows like the 0.70 power, for four
+    qubits with a four-level purifier. That is not the `lab-1` curve, which subtracts `I(A:B|D)`,
+    takes the larger of two defects and normalizes both axes; no exponent is known for it. The
+    submission is unreviewed, and it does not address dependence on dimension, a stability bound,
+    or a proof.
   - Therefore the lab does not chase the linear conjecture; it measures the shape of the trade-off.
 - **Decisions and why:**
   - Build on the existing Lean library and the existing certificate tool. Proving nothing twice.
