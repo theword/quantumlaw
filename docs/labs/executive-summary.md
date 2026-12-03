@@ -18,9 +18,9 @@ As of 2026-12-02, after `lab-0`. Rewritten at the end of every lab. Read this fi
 - **Three engines:** numerical work, ideas from several models kept apart, and Lean as the only
   judge (`AGENTS.md`, Architecture).
 - **Aim at existence, through stability.** Excluding one unreachable corner from the closure proves
-  a new law exists without writing it down. That needs a bound on the Linden–Winter gap that goes
-  to zero with the Markov defects, relative to the size of the entropy vector. It need not be linear,
-  and the classical counterpart shows linear can be impossible.
+  a new law exists without writing it down. That needs one bound, the same at every dimension, on
+  the gap relative to the size of the entropy vector, going to zero with the two defects. It cannot
+  be linear: a classical six-atom family refutes the 2004 linear conjecture (journal, `lab-0`).
 - **Build on what exists:** the Lean library that already has strong subadditivity, and the tool
   that already finds certificates.
 - **No corner search, no rented machine,** until a strategy passes the gates in `experiments.md`.
@@ -29,5 +29,5 @@ As of 2026-12-02, after `lab-0`. Rewritten at the end of every lab. Read this fi
 
 `lab-1`: for local dimensions 2, 3 and 4, how large can the Linden–Winter gap be for a given size
 of the two Markov defects, and does that curve move as the dimension grows? A curve that holds
-still points to a provable stability bound. A curve that climbs says states are creeping toward
-the corner.
+still points to a provable stability bound. A curve that climbs says no bound holds at every
+dimension; the full distance to R7, measured beside it, says whether states approach the corner.

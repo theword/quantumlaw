@@ -16,15 +16,21 @@ writes down what it learned.
 ## The objective
 
 For a quantum state on four finite-dimensional systems A, B, C, D, take the von Neumann entropy of
-each of the 15 non-empty groups of systems. Every known inequality among those 15 numbers that
-holds for all states follows from strong subadditivity, `S(AB) + S(BC) ≥ S(B) + S(ABC)` (Lieb and
-Ruskai, 1973). Whether another one exists has been open since about 2004.
+each of the 15 non-empty groups of systems. Every known homogeneous linear inequality among those
+15 numbers that holds for all states, with no side conditions, follows from strong subadditivity,
+`S(AB) + S(BC) ≥ S(B) + S(ABC)` (Lieb and Ruskai, 1973), and its purified form, weak monotonicity.
+Whether another one exists has been open since Pippenger posed the question in 2002 to 2003.
+
+The question is about the **closure** of the set of entropy vectors (`registry/conventions.md`,
+"Inequalities"). Results that are already known do not answer it: inequalities that hold under
+side conditions, restrictions near zero that are not homogeneous, and the proof that two corners
+cannot be reached exactly.
 
 Both answers are possible, and either one settles the question:
 
 | Answer | What it means | What proves it |
 | --- | --- | --- |
-| **A new law** | the known inequalities are incomplete | one new inequality, with a proof that it holds for every state and a certificate that it does not follow from strong subadditivity |
+| **A new law** | the known inequalities are incomplete | one new inequality, with a proof that it holds for every state and a certificate that it does not follow from strong subadditivity; **or** a proof that a non-zero point of the known cone lies outside the closure, from which a separating inequality follows because the closure is a convex cone |
 | **No new law** | the known inequalities are the whole rulebook | quantum states whose entropies approach every corner (extreme ray) of the cone that strong subadditivity cuts out |
 
 The lab never assumes which answer is true. A week that only attacks one side says so in its plan.
@@ -43,9 +49,12 @@ is called one.
    (Architecture, "The referee"), unchanged.
 2. Lean's kernel accepts the proof, and `#print axioms` lists only `propext`, `Classical.choice`
    and `Quot.sound`. No `sorry`, no added axiom, no `native_decide`.
-3. A second, independent checker accepts the same proof.
+3. A second kernel, implemented separately from Lean's own, accepts the same exported proof.
+   Replaying the proof in Lean's kernel again is a useful check and is not this one.
 4. For "a new law": a machine-checked certificate that the inequality is not a consequence of
-   strong subadditivity (a point of the strong-subadditivity cone that violates it).
+   strong subadditivity (a point of the known cone that violates it). For the existence route:
+   a machine-checked proof that a named non-zero point of the known cone is outside the closure,
+   and of the separating-hyperplane step.
 5. A person who knows the field has read the statement and agrees it says what we claim.
 
 **Stepping stones count, and are recorded as what they are:** the open problem stated in Lean; a

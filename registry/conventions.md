@@ -32,15 +32,23 @@ group  A  B  AB  C  AC  BC  ABC  D  AD  BD  ABD  CD  ACD  BCD  ABCD
 An inequality is a vector `c` of 15 **integers**, read as `c · h ≥ 0`. It is stored with integer
 coefficients whose greatest common divisor is 1.
 
-For groups `X`, `Y`, `Z` that do not overlap, with `X` and `Y` not empty:
+For any two groups `I` and `J`, overlapping or not, with `h[∅] = 0`:
 
 | Name | Statement | Note |
 | --- | --- | --- |
-| Strong subadditivity | `h[XZ] + h[YZ] − h[Z] − h[XYZ] ≥ 0` | `Z` empty gives subadditivity |
-| Weak monotonicity | `h[XZ] + h[YZ] − h[X] − h[Y] ≥ 0` | strong subadditivity on the purified state |
+| Strong subadditivity | `h[I] + h[J] − h[I ∪ J] − h[I ∩ J] ≥ 0` | disjoint `I` and `J` give subadditivity |
+| Weak monotonicity | `h[I] + h[J] − h[I ∖ J] − h[J ∖ I] ≥ 0` | strong subadditivity on the purified state; `J` inside `I` gives the Araki–Lieb inequality `h[I] + h[J] ≥ h[I ∖ J]` |
 
-The **known cone** is the set of vectors that satisfy every instance of both. The open problem is
-whether the entropy vectors of quantum states fill it.
+Both families run over every pair of groups, the nested and the empty cases included. Leaving
+those out drops real constraints: the vector with `h[J] = |J|` on proper groups and `h[ABCD] = 0`
+passes every instance with two non-empty disjoint wings, yet breaks `h[D] + h[ABCD] ≥ h[ABC]`.
+
+The **known cone** is the set of vectors that satisfy every instance of both. The **quantum cone**
+is the closure of the set of entropy vectors of all four-party states, over all finite local
+dimensions; it is a convex cone (Pippenger). The open problem is whether the two are equal. They
+differ exactly when some homogeneous linear inequality, with no side conditions, holds for every
+state and fails somewhere on the known cone. Inequalities with side conditions, restrictions that
+are not homogeneous, and the fact that a point cannot be reached exactly do not settle it.
 
 ## Symmetry
 

@@ -22,7 +22,8 @@ A proof is accepted only when all of these hold:
 1. **Sealed.** `Statement.lean` has the recorded hash.
 2. **Boxed.** `Proof.lean` compiles in a sandbox with no network, no secrets and no files but the
    toolchain and the statement. Model-written Lean is hostile code.
-3. **Replayed.** An independent kernel checker (`leanchecker`) re-checks every proof term.
+3. **Replayed.** `leanchecker` re-checks every proof term in Lean's kernel. This catches a
+   tampered environment. It is the same kernel implementation, so it is not an independent check.
 4. **Exact type.** The proof's term has exactly the sealed proposition as its type.
 5. **Standard axioms only.** `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, no
    `native_decide`, no added axiom.
@@ -43,10 +44,12 @@ One JSON object per check, appended to the lab's events:
 | `axioms` | the axioms the proof rests on |
 | `toolchain`, `mathlib` | the Lean version, and the Mathlib commit for an analytic claim |
 | `referee` | which checker ran, and its version |
+| `second_kernel` | the separately implemented kernel that accepted the same exported proof, and its version; empty when none has |
 | `seconds`, `checked_at` | how long it took, and when (UTC) |
 
 ## Rules for the lab
 
 - Only `proven` counts, and only for the exact statement hash it names.
 - A `foul` is recorded and kept: it is a test case for the referee.
-- A result that matters is checked by a second, independent referee before it is called proven.
+- A result that matters is called independently verified only when `second_kernel` is filled: a
+  kernel written separately from Lean's own has accepted the same exported proof.
