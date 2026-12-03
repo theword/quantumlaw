@@ -170,8 +170,8 @@ its first file is written.
 | `search/` | numerical search (Python: uv, `ruff format`, `ruff check`, `mypy --strict`) |
 | `ideas/` | one Markdown file per idea, named by its id |
 
-The root holds `README.md`, `AGENTS.md` and, once releases start, `CHANGELOG.md`. Every other doc
-goes in `docs/`.
+The root holds `README.md`, `AGENTS.md`, `LICENSE` and, once releases start, `CHANGELOG.md`. Every
+other doc goes in `docs/`.
 
 ## Install
 
@@ -199,3 +199,7 @@ Nothing is deployed. The lab is a repository: its results are the files in it.
 - This repository is public. Keep names, accounts, machine names, home paths and anything else
   private out of files, commits, issues and pull requests.
 - No AI attribution lines in commits or pull requests.
+- **The license is copyleft: GPL-3.0-or-later.** Anyone may use, change and share this work, and
+  whatever they build from it and distribute must be open under the same license. A contribution
+  is offered under that license. Code taken from elsewhere must have a license that allows this
+  (Apache-2.0 and MIT do; say where it came from).
