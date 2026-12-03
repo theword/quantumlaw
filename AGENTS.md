@@ -170,7 +170,7 @@ An idea is one file in `ideas/`, started from `ideas/TEMPLATE.md`, and is in one
 
 | State | Means | Can move to |
 | --- | --- | --- |
-| ○ `proposed` | written down, not yet attacked | `attacked`, `parked` |
+| ○ `proposed` | written down, not yet attacked | `attacked`, `refuted` (its first attack supplies a counterexample or a flaw), `parked` |
 | ◐ `attacked` | another model has criticized it and it survived | `formalizing`, `refuted`, `parked` |
 | ◐ `formalizing` | its lemmas are being written in Lean | `proven`, `refuted`, `parked` |
 | ● `proven` | every lemma is accepted by the referee | (final) |

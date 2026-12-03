@@ -21,32 +21,59 @@ new.
   write a route attacked it, seeing the idea alone; a fourth model judged whether the routes
   stall on the same lemma. Ideas `I001`, `I002`, `I003` hold every route and every attack.
 - **Found:**
-  - **A restricted bound, proven three times and attacked three times without a break.** When
-    `C` is correlated with `AB` only through classical labels (which covers `A` and `B` classical
-    with `C` and `D` fully quantum, and every state with both defects zero), then for every
-    integer `m ≥ 1`, `Ing ≥ −I(A:B)/m − ((m−1)/2)(d1 + d2)`, hence
-    `Ing ≥ −√(2 · I(A:B) · (d1 + d2))`, hence `T1` on that class with `f(δ) = 2√δ`. `I001` extends
-    this to every state with one defect exactly zero; `I003` adds the stronger family with
-    `I(A:B|C)/k`, whose first member is the Zhang–Yeung inequality. This is an argument in words:
-    by rule 1 it is an idea until Lean accepts it.
+  - **A restricted bound, proven in each of the three ideas on its own class, and not broken by
+    its attack.** Three attacks, by two models. The classes differ, and each result belongs to
+    its idea:
+    - `I001`, class (2): the `ABC` marginal is block diagonal in labels measurable locally on
+      `A` and on `B`, with `C` product in each block. For every integer `m ≥ 1`,
+      `Ing ≥ −I(A:B)/m − ((m−1)/2)(d1 + d2)`, hence `Ing ≥ −√(2 · I(A:B) · (d1 + d2))` and `T1`
+      there with `f(δ) = 2√δ`. **Only `I001`** also proves this for every state with one defect
+      exactly zero.
+    - `I002`, class `𝒦̄`: the full four-party state is block diagonal in a classical cut of `AB`,
+      which may be a joint measurement, with `C` product in each block, up to local channels
+      that preserve the entropies of `ABC`. Its writer proved
+      `Ing ≥ −I(A:B)/k − 2(k−1)(d1 + d2)`, which gives `4√δ`; its attacker sharpened the same
+      proof to `2√δ`.
+    - `I003`, class `K`: local labels as in `I001`. The same bound as `I001`, and the stronger
+      family `Ing + I(A:B|C)/k + ((k+1)/2)(d1 + d2) ≥ 0`, whose first member is the Zhang–Yeung
+      inequality.
+    - All three classes contain every state with `A` and `B` classical and `C`, `D` quantum.
+    These are arguments in words: by rule 1 each is an idea until Lean accepts it.
   - **Part of it is prior work the survey missed.** A 2020 master's thesis has the one-copy
     construction for two classical and two quantum systems, the Zhang–Yeung inequality for them,
     and the five-party identity [P109]; the three-move technique for the exact case is in [P005].
-    The attackers found no prior statement of the bound for every `m`, of the case with one
-    defect exactly zero, or of the proof that exact copies exist only on this class.
-  - **The quantum content is thin.** In the explicit examples the negative Ingleton values are
-    those of classical distributions; the entanglement is real and does no work there. What the
-    proofs add is that the classical copy argument still runs with `C` and `D` quantum.
-  - **All three routes stop at the same step: copying `C`.** `I002` and `I003` each prove that an
-    exact conditional copy of `C` over `AB` exists only on the class above.
-  - **Two of the three proposed lemmas for the general case are false.** `I002`'s, by a
-    four-qubit family where exact preservation of entropies leaves no room for a helper system.
+    What the attackers could and could not find, in their own terms: the attacker of `I002`
+    found no prior statement of the bound for every `k` on `𝒦̄` or of Proposition 5 with its
+    exact hypotheses; the attacker of `I003` found none allowing the local block condition on
+    `ABC`, an arbitrary `D` and every `k` together, and calls those "close mathematical steps"
+    after [P109]; the attacker of `I001` found no prior statement of the quantum result in three
+    searches and could not verify that the case with one defect exactly zero is new. None of
+    them claims to have established priority.
+  - **In two of the examples the entanglement does no work.** For the two explicit witnesses of
+    `I001` (its four-qubit family and the reweighted family with `d1 = 0`) every proper marginal
+    is diagonal, so `Ing`, `d1` and `d2` are those of a classical distribution; the coherence
+    changes only the entropy of `ABCD`. This is not known for the other examples: the attacker
+    of `I001` left it unchecked for the non-commuting example, and in the witness of `I002`
+    the coherence does change `Ing`.
+  - **All three routes stop at the same step: copying `C`.** Two results say where exact copies
+    end, and they are different statements. `I002`, Proposition 5: a copy `C'` with
+    `ρ_ABC' = ρ_ABC` and `I(C':CD|AB) = 0` extends the full state `ρ_ABCD` exactly when that
+    state is in its class `𝒦`. `I003`, Proposition 4: the same question for the `ABC` marginal
+    alone, answered by a joint label on `AB`. The attack on `I003` shows the second does not
+    carry to a prescribed four-party state: two coherently flagged Bell states have a copyable
+    `ABC` marginal, and no copy can be appended to the pure state itself.
+  - **Two of the three proposed lemmas for the general case are false.** `I002`'s, read with
+    one universal function `c` and one sublinear remainder sequence for each fixed state and
+    `k`, by a four-qubit family where exact preservation of entropies leaves no room for a
+    helper system.
     `I003`'s, by a purified locking family: an uncertainty relation between what a channel
     outputs and what it leaks forces a constant loss, while `Ing = 2` and the normalized defects
     tend to zero. Both families satisfy `T1`, so `T1` itself is untouched.
-  - **The lesson:** a fifth system with small defect is strictly more than `T1` asks. Pure
-    four-party states satisfy `Ing = I(A:B|C) + I(C:D|A) ≥ 0` for free and still defeat such a
-    system. A route must either process `C` as well, or avoid a fifth system.
+  - **What the two refutations show, and no more:** these two lemmas ask for more than `T1`.
+    Each demands a helper system for every state, and both refuting families have `Ing ≥ 0`
+    (pure four-party states satisfy `Ing = I(A:B|C) + I(C:D|A) ≥ 0` for free). A lemma that
+    asks for a helper only where `Ing < 0` meets neither family, so nothing here rules out
+    fifth-system routes in general.
   - **One lemma stands:** the extension lemma of `I001`. It allows channels on `A`, `B` and `C`
     and charges every loss to a budget of order `d1 + d2`. Its attacker could not refute it. As
     that attacker notes, even its two-replica case would exclude R7, which is the whole open
@@ -58,11 +85,14 @@ new.
   work, each with its reason. It is no closer to `T1` in general than the literature was, but
   the obstacle is now one exactly stated lemma and two exactly stated ways of getting it wrong.
 - **Decisions and why:**
-  - The survey gains four sources [P109] to [P112]. The miss is the director's: the survey's
-    search did not cover theses.
-  - The director's reading, unchecked by anyone else: the two refuting families do not break the
-    lemma of `I001`. On the purified locking family, dephasing `C` and taking identical copies of
-    its label as replicas gives `T = (m−1) · S(C|AB) = (m−1)/d` and `U = 0`, within budget.
+  - The survey gains four sources [P109] to [P112]. The survey missed [P109] although its search
+    record says thesis collections were included; why is not known. [P110] changes the status
+    of one conjecture the survey lists, and the survey now says so.
+  - The director's reading: the purified locking family does not break the lemma of `I001`.
+    With one copy, dephasing `C` and taking identical copies of its label as replicas gives
+    `T = (m−1) · S(C|AB) = (m−1)/d` and `U = 0`, within budget. The outside reviewer of this
+    record checked the calculation and agrees. The four-qubit family of `I002` has not been run
+    against that lemma by anyone.
 - **Next (`lab-3`):** is the extension lemma of `I001` true? First try to refute it, on the two
   families above and on locking-type states where `C` cannot be dephased for free. Then try to
   prove it on the first class beyond classical labels: `C` classical with `A` and `B` quantum,
