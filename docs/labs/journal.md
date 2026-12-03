@@ -70,7 +70,7 @@ new.
     outputs and what it leaks forces a constant loss, while `Ing = 2` and the normalized defects
     tend to zero. Both families satisfy `T1`, so `T1` itself is untouched.
   - **What the two refutations show, and no more:** these two lemmas ask for more than `T1`.
-    Each demands a helper system for every state, and both refuting families have `Ing ≥ 0`
+    Each demands a helper system for every state under one uniform bound, and both refuting families have `Ing ≥ 0`
     (pure four-party states satisfy `Ing = I(A:B|C) + I(C:D|A) ≥ 0` for free). A lemma that
     asks for a helper only where `Ing < 0` meets neither family, so nothing here rules out
     fifth-system routes in general.

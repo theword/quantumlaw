@@ -27,7 +27,9 @@ As of 2026-12-03, after `lab-2`. Rewritten at the end of every lab. Read this fi
 - **Proof first.** The numerical engine only stress-tests a proposed step, on a laptop. It does not
   search for corners, and no machine is rented.
 - **Two lemmas are closed.** The lemmas of `I002` and `I003` demand a helper system for every
-  state, and families of states with `Ing ≥ 0` show none exists (journal, `lab-2`). That refutes
+  state under one uniform bound, and an explicit family of states with `Ing ≥ 0` refutes each: no
+  finite constant works for the first, no error function tending to zero for the second (journal,
+  `lab-2`). That refutes
   those two lemmas only; a lemma that asks for a helper only where `Ing < 0` is untouched.
 
 ## The next question
