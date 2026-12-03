@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Plan · quantumlaw, a fourth law for four quantum systems?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23101a33%22%20d%3D%22M7%200h18a7%207%200%200%201%207%207v18a7%207%200%200%201-7%207H7a7%207%200%200%201-7-7V7a7%207%200%200%201%207-7Z%22%2F%3E%3Cg%20fill%3D%22%23a9e7e1%22%3E%3Cpath%20d%3D%22M10%2010.8%206%2014l4%2011h12l4-11-4-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23a9e7e1%22%20stroke-width%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2214%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2225%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2225%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2214%22%20r%3D%223.2%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%226%22%20r%3D%223.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffce80%22%20stroke-width%3D%222.4%22%2F%3E%3C%2Fsvg%3E">
+<style>
+  :root {
+    --paper: #fbfaf7; --surface: #ffffff; --ink: #1c1d22; --quiet: #6b6e78; --rule: #e4e2dc;
+    --accent: #3d4fc4; --done: #2f7d4f; --wait: #a97a12; --fail: #b3402f; --idle: #8b8e97;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14161c; --surface: #1d2029; --ink: #d9dae0; --quiet: #9698a3; --rule: #2e323d;
+      --accent: #99a4ee; --done: #7fc49a; --wait: #d9b765; --fail: #e08f82; --idle: #7d808b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14161c; --surface: #1d2029; --ink: #d9dae0; --quiet: #9698a3; --rule: #2e323d;
+    --accent: #99a4ee; --done: #7fc49a; --wait: #d9b765; --fail: #e08f82; --idle: #7d808b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.55 ui-serif, Georgia, "Iowan Old Style", serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  h1 { font-size: 2.3rem; line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 .4rem; font-weight: 600; }
+  h2 { font-size: 1.3rem; letter-spacing: -0.015em; margin: 3.2rem 0 .8rem; font-weight: 600; }
+  p { margin: .7rem 0; max-width: 68ch; }
+  .asof, .small, th, .tag, figcaption { font: 13px/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--quiet); }
+  .lede { font-size: 1.15rem; color: var(--quiet); max-width: 60ch; }
+  a { color: var(--accent); }
+  button.theme {
+    background: none; border: 1px solid var(--rule); border-radius: 999px; width: 2.4rem; height: 2.4rem;
+    color: var(--ink); cursor: pointer; display: grid; place-items: center; flex: none;
+  }
+  button.theme:hover { border-color: var(--accent); }
+  button.theme:focus-visible, [data-tip]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.theme svg { width: 1.2rem; height: 1.2rem; display: none; }
+  :root:not([data-theme]) .icon-system, :root[data-theme="light"] .icon-light, :root[data-theme="dark"] .icon-dark { display: block; }
+  figure { margin: 2rem 0 1rem; }
+  figure svg { width: 100%; height: auto; display: block; }
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0; font: 15px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  th { text-align: left; font-weight: 600; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--rule); }
+  td { padding: .5rem .6rem .5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td.num, th.num { text-align: right; padding-right: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.num:last-child, th.num:last-child { padding-right: 0; }
+  .state { white-space: nowrap; font: 600 13px/1.4 ui-sans-serif, system-ui, sans-serif; }
+  .state.done { color: var(--done); } .state.run { color: var(--accent); }
+  .state.person { color: var(--wait); } .state.idle { color: var(--idle); }
+  [data-tip] { position: relative; cursor: help; border-bottom: 1px dotted var(--quiet); }
+  [data-tip]:hover::after, [data-tip]:focus::after {
+    content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 6px); z-index: 5;
+    width: max-content; max-width: 19rem; padding: .55rem .7rem; border-radius: 8px;
+    background: var(--ink); color: var(--paper); font: 13px/1.45 ui-sans-serif, system-ui, sans-serif;
+    white-space: normal; box-shadow: 0 6px 16px rgb(20 22 28 / .18);
+  }
+  .track { display: grid; grid-template-columns: 1fr 3fr 7fr 2fr; gap: 3px; margin: 1rem 0 .3rem; }
+  .track div { height: 14px; border-radius: 3px; background: var(--rule); }
+  .track .past { background: var(--done); } .track .next { background: var(--accent); }
+  .trackkey { display: grid; grid-template-columns: 1fr 3fr 7fr 2fr; gap: 3px; }
+  .trackkey span { font: 12px/1.3 ui-sans-serif, system-ui, sans-serif; color: var(--quiet); }
+  .bar { height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; margin-top: .3rem; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  ol.route { list-style: none; padding: 0; margin: 1rem 0; counter-reset: step; }
+  ol.route li { counter-increment: step; padding: .65rem 0 .65rem 2.6rem; border-bottom: 1px solid var(--rule); position: relative; max-width: 68ch; }
+  ol.route li::before {
+    content: counter(step); position: absolute; left: 0; top: .6rem; width: 1.7rem; height: 1.7rem;
+    border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent);
+    font: 600 13px/1.6rem ui-sans-serif, system-ui, sans-serif; text-align: center;
+  }
+  @media (max-width: 560px) { h1 { font-size: 1.8rem; } body { font-size: 16px; } td, th { padding-right: .4rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div>
+    <h1>Is there a fourth law?</h1>
+    <p class="asof">quantumlaw · the plan · as of 2 December 2026</p>
+  </div>
+  <button class="theme" id="theme" type="button" aria-label="Theme: follow the system. Press to change.">
+    <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+    <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+  </button>
+</header>
+
+<p class="lede">Four quantum systems share uncertainty under one known law. Eight corners mark how far that law lets them go. States reach six. Nobody knows about the other two.</p>
+
+<figure>
+  <svg viewBox="0 0 720 300" role="img" aria-label="The known cone drawn as a fence with eight corners. Six corners are reached by known quantum states. Two corners, R7 and R8, can never be reached exactly.">
+    <polygon points="110,150 200,60 340,34 500,52 610,120 600,214 470,268 250,262" fill="none" stroke="var(--rule)" stroke-width="2.5"/>
+    <polygon points="150,150 215,92 335,70 470,84 530,128 300,226 250,222" fill="var(--accent)" opacity=".1"/>
+    <g fill="var(--accent)">
+      <circle cx="110" cy="150" r="8"/><circle cx="200" cy="60" r="8"/><circle cx="340" cy="34" r="8"/>
+      <circle cx="500" cy="52" r="8"/><circle cx="610" cy="120" r="8"/><circle cx="250" cy="262" r="8"/>
+    </g>
+    <g fill="var(--paper)" stroke="var(--fail)" stroke-width="2.5" stroke-dasharray="4 3">
+      <circle cx="600" cy="214" r="10"/><circle cx="470" cy="268" r="10"/>
+    </g>
+    <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="var(--quiet)">
+      <text x="126" y="22">six corners: reached by known states</text>
+      <text x="622" y="219" fill="var(--fail)" font-weight="600">R8</text>
+      <text x="492" y="290" fill="var(--fail)" font-weight="600">R7</text>
+      <text x="296" y="158">where states are known to live</text>
+      <text x="540" y="262">never exactly.</text>
+      <text x="540" y="280">arbitrarily close?</text>
+    </g>
+  </svg>
+  <figcaption>A sketch, not to scale: the real shape lives in 15 dimensions. The fence is what <span data-tip="For three systems A, B, C: S(AB) + S(BC) is at least S(B) + S(ABC). Proven by Lieb and Ruskai in 1973." tabindex="0">strong subadditivity</span> allows. Its 76 corners fall into <span data-tip="Corners that differ only by renaming the systems count as one family. Six families (36 corners) are reached; R7 has 10 copies and R8 has 30." tabindex="0">eight families</span>.</figcaption>
+</figure>
+
+<h2>The two answers</h2>
+<table>
+  <tr><th>If states…</th><th>Then</th><th>What proves it</th></tr>
+  <tr><td>cannot get near R7 or R8</td><td><strong>a new law exists</strong></td><td>a bound that keeps every state away from one of them</td></tr>
+  <tr><td>can get arbitrarily near both</td><td><strong>no new law</strong>: one rule is the whole rulebook</td><td>two families of states that close in on them</td></tr>
+</table>
+<p>The classical world has <span data-tip="Zhang and Yeung found the first in 1998. Matúš showed in 2007 that there are infinitely many." tabindex="0">infinitely many</span> extra laws, and the known ones are proven by copying a variable. Quantum states cannot be copied. Therefore the question underneath is whether those laws come from copying, or from something deeper that survives without it.</p>
+
+<h2>The route: prove a law exists without writing it down</h2>
+<p>Take every entropy pattern that states can reach or approach. That set is a convex cone. Therefore, if one corner is shown to be out of reach even in the limit, a law that cuts it off must exist. We do not have to find the law first.</p>
+<ol class="route">
+  <li><strong>Measure the stability curve.</strong> At R7 two quantities are exactly zero and a third, the <span data-tip="I(C:AB) minus I(C:D) minus I(A:B|D). It is at most zero whenever the two Markov defects are exactly zero (Majenz, Theorem 2.9), and it equals 2 at the corner R7." tabindex="0">gap</span>, is large. For real states, how large can the gap be when the two <span data-tip="I(A:C|B) and I(B:C|A): two conditional mutual informations. Both vanish at the corner." tabindex="0">defects</span> are small? A <span data-tip="A public submission to an open-problems site on 2 December 2026 fits a related curve on its own axes: the raw gain against the sum of all three penalties, growing like the 0.70 power, for four qubits with a four-level purifier. Our curve uses different axes, so that exponent is not ours to quote." tabindex="0">related measurement</span> appeared on 2 December 2026, at one size and on different axes. This curve, and how it changes with size, is not published.</li>
+  <li><strong>Read the curve.</strong> If it holds still as the systems grow, a stability bound looks true. If it climbs, that alone decides nothing: curves can rise with size and still sit under one bound. What rules a bound out is a run of states whose defects go to zero while the gap stays above a fixed positive number, both measured against the size of the state.</li>
+  <li><strong>Prove the bound, or build the states.</strong> Whichever the curve points to. Lean checks every step.</li>
+  <li><strong>Conclude.</strong> One bound, the same at every size, that goes to zero with the defects excludes R7, and a law exists. States that close in on both corners show none does.</li>
+</ol>
+<p>The bound cannot be a straight line. A <span data-tip="Kaced and Romashchenko, arXiv:1207.5742, Claim 4, with the systems renamed. One penalty is exactly zero, the other two shrink like the cube of a small parameter, and the gap only like its square. That this refutes the 2004 conjecture was posted publicly by an independent researcher on 2 December 2026; a reviewer here found it the same day, and a direct calculation here agrees." tabindex="0">six-point classical example</span> from 2013 breaks every straight-line version, the one conjectured in 2004 included. However, a curved bound is still open, and the classical version of this step was <span data-tip="Matveev and Romashchenko, arXiv:2512.02767. They prove a square-root bound and note it cannot be improved past the two-thirds power." tabindex="0">proven in 2025 to 2026</span> with a square root. That is why we measure the shape before trying to prove anything.</p>
+
+<table>
+  <tr><th>The curve…</th><th>Means</th><th>Next lab</th></tr>
+  <tr><td>holds still across sizes 2, 3, 4</td><td>a stability bound is plausible</td><td>ideas for a proof, attacked and then formalized</td></tr>
+  <tr><td>climbs with size</td><td>not decided: a rising curve can still sit under one bound</td><td>go to larger sizes, and look for states whose defects vanish while the gap stays above a fixed positive number</td></tr>
+  <tr><td>is too noisy to read</td><td>the measurement is not good enough</td><td>fix the measurement, change nothing else</td></tr>
+</table>
+
+<h2>Thirteen weeks</h2>
+<div class="track" aria-hidden="true"><div class="past"></div><div class="next"></div><div></div><div></div></div>
+<div class="trackkey" aria-hidden="true"><span>Ground</span><span>Measure</span><span>Attack</span><span>Close</span></div>
+<table>
+  <tr><th>Phase</th><th>What happens</th><th>Ends</th><th>State</th></tr>
+  <tr><td>Ground</td><td>Read everything known, and check it</td><td class="num">2 Dec 2026</td><td><span class="state done">● done</span></td></tr>
+  <tr><td>Measure</td><td>Two <span data-tip="Reproduce two known results first: a five-point classical state that breaks a rival inequality by 0.0529 bits, and the four-qubit GHZ state. If the code gets these wrong, its signs or labels are wrong." tabindex="0">control tests</span>, then the stability curve. State the open problem in Lean.</td><td class="num">23 Dec 2026</td><td><span class="state idle">○ waiting</span></td></tr>
+  <tr><td>Attack</td><td>A weekly round: several models propose alone, another attacks each idea, the survivors go to Lean</td><td class="num">10 Feb 2027</td><td><span class="state idle">○ waiting</span></td></tr>
+  <tr><td>Close</td><td>Finish the best line, or write up what was learned</td><td class="num">2 Mar 2027</td><td><span class="state idle">○ waiting</span></td></tr>
+</table>
+<p class="small">The lab stops on 2 March 2027 whatever it has found.</p>
+
+<h2>Three engines</h2>
+<table>
+  <tr><th>Engine</th><th>Job</th><th>Its word counts as</th></tr>
+  <tr><td>Numbers</td><td>Measure curves, try to break a proposed inequality</td><td>evidence</td></tr>
+  <tr><td><span data-tip="Several different models answer the same question alone, then a model that did not write an idea attacks it. They are kept apart so their mistakes differ." tabindex="0">Ideas</span></td><td>Propose lemmas and routes to a proof</td><td>nothing, until checked</td></tr>
+  <tr><td><span data-tip="Lean 4, a proof checker. A proof counts only against a frozen statement a person approved, compiled in a sandbox, replayed in the kernel, and resting on the three standard axioms. A result is called verified only after a second, separately written kernel accepts it too." tabindex="0">Lean</span></td><td>Accept or reject every step</td><td>proof</td></tr>
+</table>
+<p>We build on what exists: a <span data-tip="Physlib, on Lean 4.36.0. It already has strong subadditivity, weak monotonicity and purification, with no gaps." tabindex="0">Lean library</span> that already proves the known law, and a <span data-tip="qITIP, the Quantum Entropy Prover (arXiv:2501.16025). It decides by linear programming whether an inequality follows from the known ones." tabindex="0">tool</span> that already finds certificates.</p>
+
+<h2>Gates before any large search</h2>
+<table>
+  <tr><th>Gate</th><th>Opens when</th><th>State</th></tr>
+  <tr><td>Survey</td><td>the survey passes an independent check</td><td><span class="state done">● open</span></td></tr>
+  <tr><td>Direction</td><td>the next lab's side is chosen, with a forecast</td><td><span class="state person">◆ needs a person</span></td></tr>
+  <tr><td>Novelty</td><td>a search is registered with what it does that no cited search did</td><td><span class="state idle">○ closed</span></td></tr>
+  <tr><td>Resources</td><td>that search has a budget and a small measured run</td><td><span class="state idle">○ closed</span></td></tr>
+</table>
+<p>The stability curve at sizes 2 to 4 is small work for one laptop, therefore it needs no rented machine. A search in high dimensions does, and it waits behind all four gates.</p>
+
+<h2>What counts short of the answer</h2>
+<table>
+  <tr><th>Stepping stone</th><th>State</th></tr>
+  <tr><td>The open problem stated in Lean, which no public source has</td><td><span class="state idle">○ waiting</span></td></tr>
+  <tr><td>How the stability curve changes with size, with its error</td><td><span class="state idle">○ waiting</span></td></tr>
+  <tr><td>A stability bound proven for a restricted class of states</td><td><span class="state idle">○ waiting</span></td></tr>
+  <tr><td>A proof route shown, with a reason, not to work</td><td><span class="state idle">○ waiting</span></td></tr>
+</table>
+
+<h2>What we believe, and how well we guess</h2>
+<table>
+  <tr><th>Forecast</th><th class="num">Value</th></tr>
+  <tr><td>A new law exists <span class="small">(registered before reading the survey)</span><div class="bar"><i style="width:70%"></i></div></td><td class="num">0.70</td></tr>
+  <tr><td>The same, after the survey <span class="small">(not registered; for the reader)</span><div class="bar"><i style="width:65%"></i></div></td><td class="num">0.65</td></tr>
+  <tr><td><span data-tip="The mean squared error of five yes-or-no forecasts made before the survey was read. 0 is perfect; always saying 0.5 scores 0.25." tabindex="0">Brier score</span> so far, on 5 forecasts</td><td class="num">0.0715</td></tr>
+</table>
+
+<h2>What could stop us</h2>
+<table>
+  <tr><th>Risk</th><th>Why it is real</th></tr>
+  <tr><td>Small versus relatively small</td><td>The quantum tools for "nearly zero" work when a quantity is small in bits. Here it only has to be small next to the size of the state.</td></tr>
+  <tr><td>Others are faster</td><td>On 2 December 2026 an independent researcher published the refutation of the 2004 conjecture, distances to both corners up to size 4, and an exponent for a closely related curve. Two of our planned first results were theirs, or nearly, within the day.</td></tr>
+  <tr><td>A search that fools us</td><td>In 2026 a search called three corners of a related problem unreachable. Small explicit examples reached all three within months.</td></tr>
+  <tr><td>The odds</td><td>The problem has been open for about twenty years. Settling it in thirteen weeks is unlikely; the stepping stones are the probable yield.</td></tr>
+</table>
+
+<h2>Sources</h2>
+<p class="small">The survey (108 sources; an independent check of 20 sentences, sampled by a rule set before reading, found all 20 supported): <a href="research/literature.md">literature.md</a>, <a href="research/papers.md">papers.md</a>, <a href="research/formal-tools.md">formal-tools.md</a>. The lab record: <a href="labs/experiments.md">experiments.md</a>, <a href="labs/journal.md">journal.md</a>.<br>
+Key papers: <a href="https://arxiv.org/abs/quant-ph/0406162">Linden and Winter (2004)</a>, the two unreachable corners · <a href="https://arxiv.org/abs/1810.10436">Majenz (2018)</a>, Theorem 2.9 · <a href="https://arxiv.org/abs/2512.02767">Matveev and Romashchenko (2025 to 2026)</a>, classical stability · <a href="https://arxiv.org/abs/2501.16025">Huang, Rippchen and Berta (2025)</a>, the prover · <a href="https://arxiv.org/abs/2611.08254">the November 2026 review</a>, which still lists the problem as open.</p>
+
+</main>
+<script>
+  (function () {
+    var order = ["system", "light", "dark"];
+    var names = { system: "follow the system", light: "light", dark: "dark" };
+    var root = document.documentElement;
+    var button = document.getElementById("theme");
+    function apply(choice) {
+      if (choice === "system") { root.removeAttribute("data-theme"); } else { root.setAttribute("data-theme", choice); }
+      button.setAttribute("aria-label", "Theme: " + names[choice] + ". Press to change.");
+    }
+    var saved = null;
+    try { saved = localStorage.getItem("quantumlaw-theme"); } catch (error) { saved = null; }
+    var current = order.indexOf(saved) >= 0 ? saved : "system";
+    apply(current);
+    button.addEventListener("click", function () {
+      current = order[(order.indexOf(current) + 1) % order.length];
+      apply(current);
+      try { localStorage.setItem("quantumlaw-theme", current); } catch (error) { /* private mode: the choice lasts for this visit */ }
+    });
+  })();
+</script>
+</body>
+</html>
