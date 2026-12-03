@@ -9,6 +9,12 @@ are never deleted. Nothing registered is edited afterwards; an amendment is a da
 | --- | --- | --- | --- |
 | `lab-0` | What is already known about the four-party problem, and which attack is both new and plausible? | `done` | `C0-1` worked; the survey is the base for planning |
 | `lab-1` | When the two Markov defects are small but not zero, how large can the Linden–Winter gap be, and does that depend on the local dimension? | `queued` | |
+| `lab-2` | Can a route to the stability bound `T1` survive attack, and on which restricted class of states can the bound be proven first? | `running` | |
+
+- **2026-12-03, amendment.** A person chose the direction: prove that a new law exists, and spend
+  nothing on a numerical search for the corners (`feedback.md`). Therefore `lab-1` is `parked` as
+  a lab of its own. Its curve remains available as a stress test inside `lab-2`, run only when an
+  idea needs it.
 
 ## lab-0: the survey
 
@@ -137,6 +143,90 @@ The 20 sentences, by their line in that revision:
   second checker and again by the outside reviewer, against both cited sources: supported.
 - **`C0-1`: worked**, on these 20 sentences: 20 supported, none contradicted. `G1` is open on it.
 
+## lab-2: the first round of proof routes
+
+- **Registered:** 2026-12-03, before any route was written or read.
+- **Method:** three models each write one route to `T1` alone, each from a different field, in the
+  form of `ideas/TEMPLATE.md`. A model that did not write a route attacks it, seeing only the
+  sections above "Attack". The director reads every route and every attack. A step that can be
+  tested on small states is tested before anyone formalizes it.
+- **Budget:** models on subscription only. No rented machine. A stress test runs on one laptop, in
+  under ten minutes.
+- **Ends:** 2026-12-23.
+
+### The target `T1`
+
+In the coordinates of `registry/conventions.md`, for a four-party state with entropy vector `h`:
+
+```text
+d1  = I(A:C|B) = h[AB] + h[BC] − h[ABC] − h[B]
+d2  = I(B:C|A) = h[AB] + h[AC] − h[ABC] − h[A]
+Ing = I(A:B|C) + I(A:B|D) + I(C:D) − I(A:B)
+    = h[AB] + h[AC] + h[BC] + h[AD] + h[BD] − h[A] − h[B] − h[ABC] − h[ABD] − h[CD]
+N   = the sum of the 15 entries of h
+```
+
+**`T1`:** there is a function `f` with `f(δ) → 0` as `δ → 0` such that every four-party state, of
+every finite local dimension, with `N > 0` satisfies `Ing ≥ −f(max(d1, d2) / N) · N`.
+
+- **Why it is the same target as the journal's.** The journal's gap is
+  `I(C:AB) − I(C:D) − I(A:B|D)`, and `gap = d1 + d2 − Ing` for every `h` (expand both sides). The
+  identity is stated in [P108]; the expansion was redone here.
+- **What it would prove.** On R7, in the labelling of the survey's table, `d1 = d2 = 0`,
+  `Ing = −2` and `N = 46`. Under `T1` no sequence of states can approach that direction, so R7 is
+  outside the quantum cone and a new inequality exists.
+- **What is known.** With `d1 = d2 = 0` exactly, `Ing ≥ 0` (Majenz, Theorem 2.9) [P008]. For
+  classical distributions a bound of this kind is a theorem, with a square root [P095]; no `f`
+  smaller than order `δ^(2/3)` is possible [P022] [P095]. For quantum states nothing is known.
+- **`T1` may be false.** Some classical conditional inequalities hold for every distribution and
+  fail on the closure [P022]. `T1` is false exactly when some sequence of states has
+  `max(d1, d2) / N → 0` while `Ing / N` stays below a fixed negative number.
+
+### Claims
+
+| Id | Type | Claim | Rule, written before the result |
+| --- | --- | --- | --- |
+| `C2-1` | decision | The first round gives a target worth a second round | `worked` if, by 2026-12-23, at least one route has passed its attack with every `open` step written as an exact statement (hypotheses, conclusion, coordinates), and at least one of those steps has survived a stress test that could have refuted it. `failed` if every route is `refuted`, or no route has an `open` step that can be written exactly. Otherwise `inconclusive` |
+| `C2-2` | exploration | Which restricted class of states to prove `T1` on first | no rule: it may only propose the next lab's question |
+
+### Forecasts
+
+Each is a yes or no event.
+
+| Id | Event | Probability | Outcome |
+| --- | --- | --- | --- |
+| `F2-1` | By 2026-12-23 an idea holds a complete written proof of `T1` on a class of states that contains states which are not classical, not stabilizer and not Gaussian, and a model that did not write it fails to break it | 0.30 | |
+| `F2-2` | In the first round, at least two of the three routes, written apart, stall on the same lemma (same hypotheses and conclusion up to renaming, judged by a model that wrote none of them) | 0.50 | |
+| `F2-3` | By 2027-03-02 the referee accepts a Lean proof of `T1` on such a restricted class | 0.10 | |
+| `F2-4` | By 2027-03-02 the referee accepts a Lean proof of `T1` itself | 0.03 | |
+| `F2-5` | By 2027-03-02 someone outside this lab publishes a proof or a refutation of `T1`, or a resolution of the four-party problem | 0.10 | |
+
+**Reasons, written the same day.** For `F2-1`: restricted classes with extra structure exist where
+the exact proof's decomposition is stable (for example, a classical `C`), but a week ago nobody
+here had tried one, and a first attempt at a twenty-year-old problem usually finds the obstacle,
+not the proof. For `F2-2`: the survey names one obstacle, the missing quantum copy step, and
+different framings may still meet it under different names. For `F2-3` and `F2-4`: a Lean proof
+of an analytic entropy bound is weeks of work even after the mathematics is right, and `F2-4`
+would settle the open problem. For `F2-5`: one outside researcher is working on this problem
+in public this week and the tools are now widely available, but that work reports no proof route.
+
+### Amendments, 2026-12-03 (after review, before any route was written)
+
+- **`C2-1`: `worked` comes first.** A route that has passed its attack counts for `worked` when
+  what remains of it is any of: nothing (the route is complete); only `finite` steps, each written
+  as an exact obligation ready for the referee; or `open` steps written exactly, at least one of
+  which has survived a stress test that could have refuted it. `failed` applies only when no
+  route meets that.
+- **`F2-1` and `F2-3`: the class must make stability do work.** The class must also contain a
+  state with `Ing < 0`. This was the intent of "not classical, not stabilizer and not Gaussian",
+  so the probabilities stand. The baseline it excludes: for states `ρ_ABC ⊗ ρ_D`, with `ABC` as
+  quantum as one likes, `Ing = I(A:B|C) ≥ 0` by strong subadditivity, so `f = 0` works and nothing
+  has been shown.
+- **`F2-4` scores acceptance of `T1`, which is less than the definition of done.** After the
+  referee accepts `T1`, the exclusion of R7 that follows from it, the second kernel and a
+  person's reading of the statement (`AGENTS.md`, Definition of done) still remain. The words
+  "would settle the open problem" in the reasons above mean the mathematics, not the lab's bar.
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a
@@ -145,9 +235,13 @@ dated line here that says what opened it.
 | Gate | Opens when | State |
 | --- | --- | --- |
 | `G1` survey | `lab-0` is `done` and `C0-1` is `worked` | open |
-| `G2` direction | a registered forecast, with reasons, says which side the next lab attacks | closed |
+| `G2` direction | a registered forecast, with reasons, says which side the next lab attacks | open |
 | `G3` novelty | a search strategy `S<nnn>` is registered with what it does that the cited prior searches did not, and a prediction of what it will find | closed |
 | `G4` resources | a strategy past `G3` has a budget in dollars and hours, and a measured run on small sizes to size the machine from | closed |
+
+- **2026-12-03: `G2` opened.** `F0-1` and its reasons favour "a new law", and a person chose that
+  side (`feedback.md`): the lab attacks through a proof. `G3` and `G4` stay closed, and no corner
+  search is planned.
 
 Two kinds of numerical work are different, and only the first needs the gates:
 

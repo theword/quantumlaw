@@ -1,6 +1,7 @@
 # Executive summary
 
-As of 2026-12-02, after `lab-0`. Rewritten at the end of every lab. Read this first.
+As of 2026-12-03, after `lab-0` and the choice of direction. Rewritten at the end of every lab.
+Read this first.
 
 ## Where we stand
 
@@ -10,7 +11,8 @@ As of 2026-12-02, after `lab-0`. Rewritten at the end of every lab. Read this fi
 | Answer so far | Unknown. Nothing has been proven or computed here yet |
 | The question, sharpened | The known cone has eight families of corners. Six are reached. Two (R7, R8) are proven unreachable exactly. Can states approach them? |
 | Best trusted result | The survey: 108 sources. Of 20 sentences sampled by the registered rule and checked independently, 20 were supported |
-| Lab queued | `lab-1`, the stability curve |
+| Direction | Chosen by a person on 2026-12-03: prove that a new law exists. No search for corners |
+| Lab running | `lab-2`, the first round of proof routes |
 | Time left | To 2027-03-02 |
 
 ## What is decided
@@ -18,18 +20,21 @@ As of 2026-12-02, after `lab-0`. Rewritten at the end of every lab. Read this fi
 - **Three engines:** numerical work, ideas from several models kept apart, and Lean as the only
   judge (`AGENTS.md`, Architecture).
 - **Aim at existence, through stability.** Excluding one unreachable corner from the closure proves
-  a new law exists without writing it down. That needs one bound, the same at every dimension, on
-  the gap relative to the size of the entropy vector, going to zero with the two defects. It cannot
-  be linear: a classical six-atom family refutes the 2004 linear conjecture (journal, `lab-0`).
+  a new law exists without writing it down. That needs one bound, the same at every dimension:
+  the Ingleton expression can be only slightly negative when the two Markov defects are small, all
+  relative to the size of the entropy vector (target `T1` in `experiments.md`). It cannot be
+  linear: a classical six-atom family refutes the 2004 linear conjecture (journal, `lab-0`).
+- **Proof first.** The numerical engine only stress-tests a proposed step, on a laptop. It does not
+  search for corners, and no machine is rented.
 - **Build on what exists:** the Lean library that already has strong subadditivity, and the tool
   that already finds certificates.
-- **No corner search, no rented machine,** until a strategy passes the gates in `experiments.md`.
 
 ## The next question
 
-`lab-1`: for local dimensions 2, 3 and 4, how large can the Linden–Winter gap be for a given size
-of the two Markov defects, and does that curve move as the dimension grows? A curve that holds
-still points to a provable stability bound. A curve that climbs decides nothing by itself: rising
-curves can sit under one bound. Uniform stability fails only if some sequence of states has
-normalized defects tending to zero while its normalized gap stays above a fixed positive number.
-A gap that stays negative, as for a Bell pair on `AB`, is no counterexample: the bound is one-sided.
+`lab-2`: can a route to `T1` survive attack, and on which restricted class of states can the bound
+be proven first? The classical version of `T1` is a theorem (Matveev and Romashchenko), proven
+with a lemma that has no known quantum version. However, `T1` may be false: in the classical
+theory some conditional inequalities hold for every distribution and still fail in the limit
+(Kaced and Romashchenko). Therefore every route is attacked from both sides: for a gap in the
+proof, and for a sequence of states whose normalized defects tend to zero while the normalized
+Ingleton expression stays below a fixed negative number.
