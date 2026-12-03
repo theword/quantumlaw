@@ -65,8 +65,42 @@ Three engines, each with one job. An idea becomes a result only by passing throu
         └────────── what failed, and why, goes back ◀──────────────┘
 ```
 
+Every engine speaks one coordinate system, defined once in `registry/conventions.md`: the 15
+groups as bitmasks, the entropy vector, how an inequality is written, and every id.
+
+### The design bet: moves and certificates
+
+A plain numerical search over small states would repeat what the literature has already done.
+The lab is built around a different shape of proof:
+
+```text
+   a new law   =   a few MOVES                  +   one CERTIFICATE
+                   analytic facts, true for         finite arithmetic showing the law
+                   every quantum state,             follows from instances of the moves
+                   each proven once (Mathlib)       (core Lean checks it in seconds)
+```
+
+- **A move** (`M<nnn>`) is a fact about the entropies of a state and of a state built from it.
+  Every instance of strong subadditivity is a move. Classical information theory has one more,
+  copying a variable, and every classical law beyond Shannon's is that move plus a certificate.
+  Quantum states cannot be copied, so the open problem becomes: **which moves are legal for
+  quantum states, and are they strong enough?**
+- **A certificate** is a list of move instances with non-negative weights that add up to the
+  candidate inequality. Finding one is a finite search; checking one needs integers only.
+- **Why this shape:** it turns most of the work into combinatorial search, which machines do well
+  and the referee checks cheaply, and it leaves the rare hard step (a new move) small and exact
+  enough to attack on its own. A proposed move is stress-tested with numbers before anyone spends
+  Lean time on it.
+- This is the lab's working bet, not a known result. Whether it has been tried for quantum states
+  is forecast `F0-5` in `docs/labs/experiments.md`; the survey decides.
+
+### The engines
+
 - **Search** is ordinary numerical code. It hunts for states that break a candidate inequality or
-  approach an unrealized corner. A number from Search is evidence, never a proof.
+  approach an unrealized corner. A number from Search is evidence, never a proof. **Search is
+  gated:** no corner search and no rented machine before a strategy is registered as new
+  (`docs/labs/experiments.md`, "Gates"). Stress-testing one proposed inequality or move is small
+  work and belongs to attacking an idea.
 - **Ideas** are written by language models and by people. An idea is a claim plus a route to prove
   it. It is worth nothing until the referee accepts it.
 - **The referee** is Lean 4. It is the only engine whose "yes" counts.
@@ -85,6 +119,21 @@ Three engines, each with one job. An idea becomes a result only by passing throu
 
     Core Lean has no real numbers, so "for every density matrix" cannot be stated without Mathlib.
     The finite half can, and that keeps its proofs small and cheap to replay anywhere.
+  - **The lab depends on a contract, not on one referee.** What a claim looks like, the six checks
+    and the verdict's fields are in `docs/contracts/claim-package.md`. Any checker that honors it
+    can serve.
+
+### Where each engine runs
+
+| Engine | Runs on | Why |
+| --- | --- | --- |
+| Ideas | the director's own machine | the models are signed in there, and nowhere else |
+| Referee, finite claims | a core-Lean referee | it holds no secrets, so hostile code can compile there |
+| Referee, analytic claims | a Mathlib checker, not set up yet | it needs Mathlib and the memory to load it |
+| Search | a rented spot machine, and only past the gates | cores by the hour, stopped when idle |
+
+A machine that compiles model-written Lean never holds a credential, and a machine that holds one
+never compiles model-written Lean.
 
 ### Many minds, kept apart
 
@@ -103,17 +152,12 @@ only while they have not read each other.
 
 ## Ids and states
 
-Every object has an id that never changes. `docs/labs/experiments.md` is the register.
+Every object has an id that never changes: a source `P<nnn>`, a corner `R<nnn>`, a candidate
+inequality `Q<nnn>`, a move `M<nnn>`, an idea `I<nnn>`, a lemma `L<nnn>`, a search strategy
+`S<nnn>`. The full table, and where each kind lives, is in `registry/conventions.md`. Labs, claims
+and forecasts are `lab-<n>`, `C<n>-<k>` and `F<n>-<k>`, registered in `docs/labs/experiments.md`.
 
-| Object | Id | Example |
-| --- | --- | --- |
-| Source in the literature | `P<nnn>` | `P014` |
-| Idea (a claim plus a route) | `I<nnn>` | `I007` |
-| Lemma in Lean | `L<nnn>`, also the Lean name's suffix | `L023` |
-| Candidate inequality | `Q<nnn>` | `Q002` |
-| Lab, claim, forecast | `lab-<n>`, `C<n>-<k>`, `F<n>-<k>` | `lab-3`, `C3-1`, `F3-2` |
-
-An idea is in one state at a time:
+An idea is one file in `ideas/`, started from `ideas/TEMPLATE.md`, and is in one state at a time:
 
 | State | Means | Can move to |
 | --- | --- | --- |
@@ -157,18 +201,39 @@ Each lab (one question, one registered plan, one write-up) leaves its record in 
 
 ## Folder structure
 
-Only the first two rows exist on 2026-12-02. The rest is the planned layout; create a folder when
-its first file is written.
+Each folder answers one question. The rows marked "planned" do not exist yet (2026-12-02): create
+a folder when its first file is written, never before.
 
-| Path | Holds |
-| --- | --- |
-| `AGENTS.md`, `README.md` | this file, and one paragraph for people |
-| `docs/research/` | `literature.md`, `papers.md`, `formal-tools.md`. Links and ids only: never PDFs |
-| `docs/labs/` | the lab record, and one page per lab |
-| `docs/plan.html` | the plan, for people |
-| `lean/` | the Lean project: the frozen statement file, the lemmas, the proofs |
-| `search/` | numerical search (Python: uv, `ruff format`, `ruff check`, `mypy --strict`) |
-| `ideas/` | one Markdown file per idea, named by its id |
+```text
+quantumlaw/
+├── AGENTS.md  README.md  LICENSE
+├── registry/            what are the nouns?       conventions.md; later corners, candidates, moves
+├── docs/
+│   ├── research/        what is known?            the survey and the register of sources
+│   ├── contracts/       how do engines talk?      claim-package.md
+│   ├── labs/            what did we do and learn? the lab record
+│   └── plan.html        what is the plan?         planned
+├── ideas/               what are we trying?       one file per idea, from TEMPLATE.md
+├── lean/                what is proven?           planned
+│   ├── finite/            core Lean only: certificates, corners, sealed statements
+│   └── analytic/          Mathlib: the frozen statement file, the moves
+└── search/              what do the numbers say?  planned, and gated
+```
+
+| Path | Holds | Rule |
+| --- | --- | --- |
+| `registry/` | the shared nouns as exact data | integers and fractions only; every engine reads from here and none restates it |
+| `docs/research/` | `literature.md`, `papers.md`, `formal-tools.md` | links and ids only: never PDFs |
+| `docs/contracts/` | the seams between engines | a contract changes in its own pull request, before the code that uses it |
+| `docs/labs/` | the lab record, and one page per lab | registered rows are never edited |
+| `ideas/` | one Markdown file per idea, named by its id | a refuted idea stays, with its counterexample |
+| `lean/finite/` | claims that need integers and fractions only | imports nothing outside core Lean, so any core-Lean referee can check it |
+| `lean/analytic/` | claims about every quantum state | pins its Mathlib commit; holds the frozen statement file |
+| `search/` | numerical code (Python: uv, `ruff format`, `ruff check`, `mypy --strict`) | writes events, never the registry |
+
+**Dependencies point one way.** `registry/` and `docs/contracts/` depend on nothing. `lean/`,
+`search/` and `ideas/` depend on them and never on each other: they meet only through the registry
+and the lab's events.
 
 The root holds `README.md`, `AGENTS.md`, `LICENSE` and, once releases start, `CHANGELOG.md`. Every
 other doc goes in `docs/`.
