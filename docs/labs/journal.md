@@ -13,7 +13,60 @@ new.
 
 | Forecasts resolved | Brier score |
 | --- | --- |
-| 5 | 0.0715 |
+| 7 | 0.1568 |
+
+## lab-2: the first round of proof routes (done, 2026-12-03)
+
+- **Ran:** three models each wrote one route to `T1` alone, from three fields; a model that did not
+  write a route attacked it, seeing the idea alone; a fourth model judged whether the routes
+  stall on the same lemma. Ideas `I001`, `I002`, `I003` hold every route and every attack.
+- **Found:**
+  - **A restricted bound, proven three times and attacked three times without a break.** When
+    `C` is correlated with `AB` only through classical labels (which covers `A` and `B` classical
+    with `C` and `D` fully quantum, and every state with both defects zero), then for every
+    integer `m ≥ 1`, `Ing ≥ −I(A:B)/m − ((m−1)/2)(d1 + d2)`, hence
+    `Ing ≥ −√(2 · I(A:B) · (d1 + d2))`, hence `T1` on that class with `f(δ) = 2√δ`. `I001` extends
+    this to every state with one defect exactly zero; `I003` adds the stronger family with
+    `I(A:B|C)/k`, whose first member is the Zhang–Yeung inequality. This is an argument in words:
+    by rule 1 it is an idea until Lean accepts it.
+  - **Part of it is prior work the survey missed.** A 2020 master's thesis has the one-copy
+    construction for two classical and two quantum systems, the Zhang–Yeung inequality for them,
+    and the five-party identity [P109]; the three-move technique for the exact case is in [P005].
+    The attackers found no prior statement of the bound for every `m`, of the case with one
+    defect exactly zero, or of the proof that exact copies exist only on this class.
+  - **The quantum content is thin.** In the explicit examples the negative Ingleton values are
+    those of classical distributions; the entanglement is real and does no work there. What the
+    proofs add is that the classical copy argument still runs with `C` and `D` quantum.
+  - **All three routes stop at the same step: copying `C`.** `I002` and `I003` each prove that an
+    exact conditional copy of `C` over `AB` exists only on the class above.
+  - **Two of the three proposed lemmas for the general case are false.** `I002`'s, by a
+    four-qubit family where exact preservation of entropies leaves no room for a helper system.
+    `I003`'s, by a purified locking family: an uncertainty relation between what a channel
+    outputs and what it leaks forces a constant loss, while `Ing = 2` and the normalized defects
+    tend to zero. Both families satisfy `T1`, so `T1` itself is untouched.
+  - **The lesson:** a fifth system with small defect is strictly more than `T1` asks. Pure
+    four-party states satisfy `Ing = I(A:B|C) + I(C:D|A) ≥ 0` for free and still defeat such a
+    system. A route must either process `C` as well, or avoid a fifth system.
+  - **One lemma stands:** the extension lemma of `I001`. It allows channels on `A`, `B` and `C`
+    and charges every loss to a budget of order `d1 + d2`. Its attacker could not refute it. As
+    that attacker notes, even its two-replica case would exclude R7, which is the whole open
+    problem, so the writers' own 15% should be read against that.
+- **Forecasts against results:** `F2-1` (0.30) yes on the first day; `F2-2` (0.50) no, on the
+  strict wording. Brier on seven resolved: 0.1568. The director was too pessimistic about a
+  restricted proof and did not foresee that "the same wall" and "the same lemma" would differ.
+- **What it means:** the lab has its first stepping stone in words and two routes shown not to
+  work, each with its reason. It is no closer to `T1` in general than the literature was, but
+  the obstacle is now one exactly stated lemma and two exactly stated ways of getting it wrong.
+- **Decisions and why:**
+  - The survey gains four sources [P109] to [P112]. The miss is the director's: the survey's
+    search did not cover theses.
+  - The director's reading, unchecked by anyone else: the two refuting families do not break the
+    lemma of `I001`. On the purified locking family, dephasing `C` and taking identical copies of
+    its label as replicas gives `T = (m−1) · S(C|AB) = (m−1)/d` and `U = 0`, within budget.
+- **Next (`lab-3`):** is the extension lemma of `I001` true? First try to refute it, on the two
+  families above and on locking-type states where `C` cannot be dephased for free. Then try to
+  prove it on the first class beyond classical labels: `C` classical with `A` and `B` quantum,
+  which `I003` reports it could not do.
 
 ## Direction: proof first (2026-12-03)
 

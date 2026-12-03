@@ -110,6 +110,10 @@ Literature through 2 December 2026. [Source register and reading depths](papers.
 [P106]: papers.md#p106
 [P107]: papers.md#p107
 [P108]: papers.md#p108
+[P109]: papers.md#p109
+[P110]: papers.md#p110
+[P111]: papers.md#p111
+[P112]: papers.md#p112
 
 ## The problem, stated exactly
 
@@ -127,6 +131,7 @@ Pippenger proved that the closure is a convex cone. Thus $Q_4\subsetneq B_4$ is 
 | Symmetry | At every party number Pippenger characterizes the entropy assignments invariant under relabelling the parties, with entries depending only on subset size. Majenz also recounts Ibinson’s weakly symmetric constructions. A permutation-invariant entropy vector and a density operator supported in a symmetric tensor subspace are different assumptions. [P001] [P009] [P010] [P034] |
 | Three exact Markov conditions | Linden–Winter, Theorem 1. If $I(A:C\mid B)=I(B:C\mid A)=I(A:B\mid D)=0$, then $I(C:D)\ge I(C:AB)$. Corollary 5 excludes every nonzero point on two named rays from exact finite-dimensional realizability; extending this to their relabelled copies is *my reading*, by symmetry and the purified forms of the theorem. Their representatives give $I(C:D)=0$ and $I(C:AB)=2$. [P004] |
 | Two exact Markov conditions | Majenz, doctoral thesis, Theorem 2.9. If the first two conditions above hold, $I(C:AB)\le I(C:D)+I(A:B\mid D)$. The third defect can therefore be charged at coefficient one on this face. [P008] |
+| Two classical and two quantum systems | Ligthart, master's thesis (2020). For such states a conditional copy of a quantum system over the two classical ones exists (Lemma 3.13), and the Zhang–Yeung inequality follows (Theorem 3.14). The thesis also shows that a universal copy fails for another classical-quantum type (Theorem 3.16) and states a five-party identity that isolates the copy conditions (Eq. 3.38). **Added 3 December 2026: the survey of 2 December missed this source.** [P109] |
 | Independent constrained families | Under the first two conditions, Cadney–Linden–Winter prove $S(X_1\cdots X_n)+(n-1)I(AB:C)\le\sum_i S(X_i)+\sum_i I(A:B\mid X_i)$. For $n=1$ this is SSA. Their independence statement for $n\ge2$ runs across growing party numbers; purification and substitution also give further four-party constrained inequalities (Theorems 1′, 5, 5′ and §V). [P005] [P016] |
 | Stabilizers | The closed four-party stabilizer cone is the basic cone intersected with the symmetry images of Ingleton. Linden–Matúš–Ruskai–Winter prove both containments, including stabilizer realizations of the rays of this intersection. Gross–Walter’s phase-space representation transfers balanced classical inequalities to stabilizers. General quantum states can violate Ingleton. [P006] [P007] |
 | Realizability at a fixed scale | Christandl–Durhuus–Wolff obtain nonhomogeneous restrictions near zero for three or more parties. Majenz’s master’s thesis, Theorem 4.3 and Corollary 4.4, restricts the spectra of **attained, isolated** extreme rays, with exceptions for lower-dimensional constructions and the all-ones direction. Neither result bounds angular distance from either missing ray. [P009] [P040] |
@@ -280,7 +285,7 @@ These are dated public contributions. A listed paper establishes activity on its
 * **Limits of negative findings.** I found no published all-dimension separation of $Q_4$ from $B_4$, no approximating sequence for either exceptional ray, no public normed best-distance table, and no definite attribution for all candidates in Winter’s “few others.” Classical catalogue entries and their permutations are referenced by family and theorem rather than counted as individually tested quantum claims. A source count cannot certify completeness for unpublished work, private searches, or the unenumerated classical inequalities. [P003] [P004] [P005] [P011] [P014] [P015] [P018] [P057] [P060]
 * **Independent checks.** The five-atom witness includes an elementary exact sign check and the project reports a Lean formalization. I inspected the written certificate and the source equation. I did not execute the Lean project, rerun state optimizations or reproduce the six-region graph enumerations. The named independent graph verification comes from the deposit and Bruneton’s separate record. [P012] [P047] [P048] [P049] [P063] [P064] [P065]
 
-**Reading count.** The [register](papers.md) contains **106 sources**, of which **12 were read in full**. Full reads include four mathematical papers, one workshop slide deck and seven catalogue or project pages. Of the other 94, 89 were read in part and five were reached only through citations. Two more sources, P107 and P108, were added on 2 December 2026 after review and read in part, which makes 108. [P004] [P005] [P007] [P011] [P049] [P056] [P059] [P060] [P061] [P062] [P063] [P064]
+**Reading count.** The [register](papers.md) contains **106 sources**, of which **12 were read in full**. Full reads include four mathematical papers, one workshop slide deck and seven catalogue or project pages. Of the other 94, 89 were read in part and five were reached only through citations. Two more sources, P107 and P108, were added on 2 December 2026 after review and read in part, which makes 108. Four more, P109 to P112, were added on 3 December 2026 from the attacks of the first proof round (three read in part, one reached only through citations), which makes 112. [P004] [P005] [P007] [P011] [P049] [P056] [P059] [P060] [P061] [P062] [P063] [P064]
 
 **Three facts that change the research strategy (my reading).**
 

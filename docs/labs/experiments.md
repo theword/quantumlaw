@@ -9,7 +9,8 @@ are never deleted. Nothing registered is edited afterwards; an amendment is a da
 | --- | --- | --- | --- |
 | `lab-0` | What is already known about the four-party problem, and which attack is both new and plausible? | `done` | `C0-1` worked; the survey is the base for planning |
 | `lab-1` | When the two Markov defects are small but not zero, how large can the Linden–Winter gap be, and does that depend on the local dimension? | `queued` | |
-| `lab-2` | Can a route to the stability bound `T1` survive attack, and on which restricted class of states can the bound be proven first? | `running` | |
+| `lab-2` | Can a route to the stability bound `T1` survive attack, and on which restricted class of states can the bound be proven first? | `done` | `C2-1` worked: one route stands, two are refuted, and a restricted bound survived three attacks |
+| `lab-3` | Is the extension lemma of idea `I001` true? | `queued` | |
 
 - **2026-12-03, amendment.** A person chose the direction: prove that a new law exists, and spend
   nothing on a numerical search for the corners (`feedback.md`). Therefore `lab-1` is `parked` as
@@ -195,8 +196,8 @@ Each is a yes or no event.
 
 | Id | Event | Probability | Outcome |
 | --- | --- | --- | --- |
-| `F2-1` | By 2026-12-23 an idea holds a complete written proof of `T1` on a class of states that contains states which are not classical, not stabilizer and not Gaussian, and a model that did not write it fails to break it | 0.30 | |
-| `F2-2` | In the first round, at least two of the three routes, written apart, stall on the same lemma (same hypotheses and conclusion up to renaming, judged by a model that wrote none of them) | 0.50 | |
+| `F2-1` | By 2026-12-23 an idea holds a complete written proof of `T1` on a class of states that contains states which are not classical, not stabilizer and not Gaussian, and a model that did not write it fails to break it | 0.30 |yes |
+| `F2-2` | In the first round, at least two of the three routes, written apart, stall on the same lemma (same hypotheses and conclusion up to renaming, judged by a model that wrote none of them) | 0.50 |no |
 | `F2-3` | By 2027-03-02 the referee accepts a Lean proof of `T1` on such a restricted class | 0.10 | |
 | `F2-4` | By 2027-03-02 the referee accepts a Lean proof of `T1` itself | 0.03 | |
 | `F2-5` | By 2027-03-02 someone outside this lab publishes a proof or a refutation of `T1`, or a resolution of the four-party problem | 0.10 | |
@@ -226,6 +227,31 @@ in public this week and the tools are now widely available, but that work report
   referee accepts `T1`, the exclusion of R7 that follows from it, the second kernel and a
   person's reading of the statement (`AGENTS.md`, Definition of done) still remain. The words
   "would settle the open problem" in the reasons above mean the mathematics, not the lab's bar.
+
+### Results, 2026-12-03
+
+- **Ran:** three routes written apart (`I001` Codex, `I002` Claude Opus, `I003` Claude Fable), each
+  attacked by a model that did not write it (`I001` by Claude Opus, `I002` and `I003` by Codex).
+  The attacks are filed inside the idea files.
+- **`C2-1`: worked**, by the amended rule. `I001` passed its attack; its one `open` step, the
+  extension lemma, is written exactly, and the attacker's attempt to refute its necessary
+  consequence `F_m ≥ 0` by minimizing over general states of dimensions 2×2×2×2, 2×2×2×3 and
+  3×3×2×2 found no violation. `I002` and `I003` are `refuted` as routes: each one's open lemma is
+  false, by an explicit family.
+- **`C2-2`** proposes `lab-3` (the journal has the reasons).
+- **`F2-1`: yes**, on 2026-12-03. Each of the three ideas holds a complete written proof of `T1`
+  on a class that contains entangled, non-stabilizer, non-Gaussian states and a state with
+  `Ing < 0`, and each attacker failed to break it. The event did not require novelty, and the
+  attacks show that part of the result is prior work [P109] [P005].
+- **`F2-2`: no.** The three ideas were written by the three strongest models available, so no
+  model of that strength had written none of them. A smaller model that wrote none (Claude
+  Sonnet), shown only the three lemma statements without authors, ruled that no two are the same
+  up to renaming: they bound different quantities, allow different operations and differ in
+  exact against approximate requirements. On a looser reading it judged the lemmas of `I002` and
+  `I003` likely the same obstacle. The registered wording is the strict one.
+- **`F2-3`, `F2-4`, `F2-5`:** unresolved; they resolve on 2027-03-02.
+- **Brier score** on the seven forecasts resolved so far (five of `lab-0`, two here): 0.1568. The
+  two new terms are 0.49 (`F2-1`: 0.30 given to an event that happened on the first day) and 0.25.
 
 ## Gates
 

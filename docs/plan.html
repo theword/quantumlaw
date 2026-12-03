@@ -176,8 +176,8 @@
   <tr><th>Stepping stone</th><th>State</th></tr>
   <tr><td>The open problem stated in Lean, which no public source has</td><td><span class="state idle">○ waiting</span></td></tr>
   <tr><td>How the stability curve changes with size, with its error</td><td><span class="state idle">○ waiting</span></td></tr>
-  <tr><td>A stability bound proven for a restricted class of states</td><td><span class="state idle">○ waiting</span></td></tr>
-  <tr><td>A proof route shown, with a reason, not to work</td><td><span class="state idle">○ waiting</span></td></tr>
+  <tr><td>A stability bound proven for a <span data-tip="States where C is linked to A and B only through classical labels, and states with one defect exactly zero. Three models wrote the proof apart and three others attacked it without breaking it. Part of it is prior work from a 2020 thesis. It is an argument in words until Lean accepts it." tabindex="0">restricted class of states</span></td><td><span class="state run">◐ attacked</span></td></tr>
+  <tr><td>A proof route shown, with a reason, <span data-tip="Two of the first three routes need a helper system that copies C. Explicit families of states show no such system exists in general, although those states obey the target bound. One route still stands." tabindex="0">not to work</span></td><td><span class="state done">● done</span></td></tr>
 </table>
 
 <h2>What we believe, and how well we guess</h2>
@@ -185,12 +185,12 @@
   <tr><th>Forecast</th><th class="num">Value</th></tr>
   <tr><td>A new law exists <span class="small">(registered before reading the survey)</span><div class="bar"><i style="width:70%"></i></div></td><td class="num">0.70</td></tr>
   <tr><td>The same, after the survey <span class="small">(not registered; for the reader)</span><div class="bar"><i style="width:65%"></i></div></td><td class="num">0.65</td></tr>
-  <tr><td>A proof for a <span data-tip="The class must contain states that are not classical, not stabilizer and not Gaussian, and at least one state where the Ingleton expression is negative. Otherwise the bound holds for free and nothing has been shown." tabindex="0">restricted class of states</span> survives attack by 23 December 2026<div class="bar"><i style="width:30%"></i></div></td><td class="num">0.30</td></tr>
-  <tr><td>Two of the first three routes, written apart, stall on the same lemma<div class="bar"><i style="width:50%"></i></div></td><td class="num">0.50</td></tr>
+  <tr><td>A proof for a <span data-tip="The class must contain states that are not classical, not stabilizer and not Gaussian, and at least one state where the Ingleton expression is negative. Otherwise the bound holds for free and nothing has been shown." tabindex="0">restricted class of states</span> survives attack by 23 December 2026 <span class="small">(yes, on 3 December)</span><div class="bar"><i style="width:30%"></i></div></td><td class="num">0.30</td></tr>
+  <tr><td>Two of the first three routes, written apart, stall on the same lemma <span class="small">(no: the same step, three different lemmas)</span><div class="bar"><i style="width:50%"></i></div></td><td class="num">0.50</td></tr>
   <tr><td>Lean accepts such a restricted proof by 2 March 2027<div class="bar"><i style="width:10%"></i></div></td><td class="num">0.10</td></tr>
   <tr><td>Lean accepts the <span data-tip="The bound that excludes R7. After Lean accepts it, the exclusion itself, a second proof checker and a person's reading of the statement still remain before the lab calls the problem settled." tabindex="0">full bound</span> by 2 March 2027<div class="bar"><i style="width:3%"></i></div></td><td class="num">0.03</td></tr>
   <tr><td>Someone outside this lab settles the bound or the problem by 2 March 2027<div class="bar"><i style="width:10%"></i></div></td><td class="num">0.10</td></tr>
-  <tr><td><span data-tip="The mean squared error of five yes-or-no forecasts made before the survey was read. 0 is perfect; always saying 0.5 scores 0.25." tabindex="0">Brier score</span> so far, on 5 forecasts</td><td class="num">0.0715</td></tr>
+  <tr><td><span data-tip="The mean squared error of the seven yes-or-no forecasts resolved so far. 0 is perfect; always saying 0.5 scores 0.25." tabindex="0">Brier score</span> so far, on 7 forecasts</td><td class="num">0.1568</td></tr>
 </table>
 
 <h2>What could stop us</h2>
@@ -199,11 +199,12 @@
   <tr><td>Small versus relatively small</td><td>The quantum tools for "nearly zero" work when a quantity is small in bits. Here it only has to be small next to the size of the state.</td></tr>
   <tr><td>Others are faster</td><td>On 2 December 2026 an independent researcher published the refutation of the 2004 conjecture, distances to both corners with purifiers up to size 16, and an exponent for a closely related curve. Two of our planned first results were theirs, or nearly, within the day. That work proposes no proof route.</td></tr>
   <tr><td>A search that fools us</td><td>In 2026 a search called three corners of a related problem unreachable. Small explicit examples reached all three within months.</td></tr>
+  <tr><td>The last lemma is the whole problem</td><td>After the first round one exactly stated lemma stands between the restricted proof and the full bound. Even its simplest case would settle the twenty-year-old question, so it may be false or out of reach.</td></tr>
   <tr><td>The odds</td><td>The problem has been open for about twenty years. Settling it in thirteen weeks is unlikely; the stepping stones are the probable yield.</td></tr>
 </table>
 
 <h2>Sources</h2>
-<p class="small">The survey (108 sources; an independent check of 20 sentences, sampled by a rule set before reading, found all 20 supported): <a href="research/literature.md">literature.md</a>, <a href="research/papers.md">papers.md</a>, <a href="research/formal-tools.md">formal-tools.md</a>. The lab record: <a href="labs/experiments.md">experiments.md</a>, <a href="labs/journal.md">journal.md</a>.<br>
+<p class="small">The survey (112 sources; an independent check of 20 sentences, sampled by a rule set before reading, found all 20 supported): <a href="research/literature.md">literature.md</a>, <a href="research/papers.md">papers.md</a>, <a href="research/formal-tools.md">formal-tools.md</a>. The lab record: <a href="labs/experiments.md">experiments.md</a>, <a href="labs/journal.md">journal.md</a>. The first three proof routes and their attacks: <a href="../ideas/I001.md">I001</a>, <a href="../ideas/I002.md">I002</a>, <a href="../ideas/I003.md">I003</a>.<br>
 Key papers: <a href="https://arxiv.org/abs/quant-ph/0406162">Linden and Winter (2004)</a>, the two unreachable corners · <a href="https://arxiv.org/abs/1810.10436">Majenz (2018)</a>, Theorem 2.9 · <a href="https://arxiv.org/abs/2512.02767">Matveev and Romashchenko (2025 to 2026)</a>, classical stability · <a href="https://arxiv.org/abs/2501.16025">Huang, Rippchen and Berta (2025)</a>, the prover · <a href="https://arxiv.org/abs/2611.08254">the November 2026 review</a>, which still lists the problem as open.</p>
 
 </main>
