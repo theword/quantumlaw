@@ -15,6 +15,38 @@ new.
 | --- | --- |
 | 5 | 0.0715 |
 
+## Direction: proof first (2026-12-03)
+
+- **Feedback answered.** No compute goes to a numerical search for the corners, and the lab
+  attacks through a proof (`feedback.md`, 2026-12-03). Gate `G2` is open on that. `lab-1` is
+  `parked`; `lab-2` is registered and `running`.
+- **What the public submission of 2026-12-02 means for this route** ([P107], [P108], re-read today
+  at the version its author froze on 2026-12-03):
+  - It is the same open problem, stated the same way: closure, homogeneous, no side conditions.
+  - It closes two roads this lab will not walk: the linear conjecture of 2004 and one candidate
+    inequality of 2015. It says in its own words that whether R7 and R8 can be approached stays
+    open, and it proposes no proof route.
+  - It notes an identity that makes the target plainer: `gap = d1 + d2 − Ing`. Therefore the
+    stability bound says that the Ingleton expression can be only slightly negative when the two
+    Markov defects are small. That is the shape of the classical theorem of [P095], so the target
+    is its quantum counterpart (`T1` in `experiments.md`).
+  - Its numerical side results agree with the decision against a corner search: with purifiers of
+    dimension up to 16 it never came closer to either corner than the best stabilizer state. Its
+    author marks these as outside the claim, and they say nothing about large dimensions.
+  - The survey's figures for those distances match the frozen version. The dimensions tried were
+    wider than the survey said, and the survey now lists them.
+- **The site's Lean statement was not found.** The problem's public record says it is checked by a
+  Lean statement, and the submission says that statement covers only the branch "no new law". The
+  Lean file is not in the three public repositories searched today, so it has not been read.
+  `F0-4` stays no. A proof on this lab's branch would have no checker there.
+- **The director's deduction, not a source's:** a bound in the form of [P095] (defects at most
+  `ε · I(A:B)`, conclusion `Ing ≥ −K√ε · I(A:B)`) gives `T1`, because `Ing ≥ −I(A:B)` always, so
+  `−Ing ≤ min(1, K√ε) · I(A:B)`, which is at most a constant times `√(δ)` · `N` when the defects
+  are at most `δ · N`. It is unchecked by anyone else.
+- **The warning carried into `lab-2`:** [P022] shows that a conditional inequality can hold for
+  every distribution and fail on the closure. Therefore `T1` may be false, and each route is
+  attacked for a failing sequence as hard as for a gap in its proof.
+
 ## lab-0: the survey (done, 2026-12-02)
 
 - **Ran:** two independent literature errands; a full read of all three survey files; two independent
