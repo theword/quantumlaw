@@ -13,12 +13,14 @@ new.
 
 | Forecasts resolved | Brier score |
 | --- | --- |
-| 5 | 0.132 |
+| 5 | 0.0715 |
 
 ## lab-0: the survey (done, 2026-12-02)
 
-- **Ran:** two independent literature errands; a full read of all three survey files; an independent
-  check of 20 sampled claims and four load-bearing ones against their sources.
+- **Ran:** two independent literature errands; a full read of all three survey files; two independent
+  checks of sampled claims against their sources (20 lines, then 20 sentences by the registered rule,
+  after review showed the first used the wrong unit) and of four load-bearing claims; one outside
+  review of the whole foundation, which found five blocking faults, all fixed.
 - **Found** (each with its place in `docs/research/literature.md`):
   - The known cone has eight families of corners. Six are reached by explicit states. Two, R7 and R8,
     are proven unreachable exactly in every finite dimension; whether states can approach them is the
@@ -32,9 +34,10 @@ new.
     candidate; the step that removes the fifth system is missing (`formal-tools.md`).
   - A Lean library on the current stable Lean already has strong subadditivity, weak monotonicity and
     purification. No public Lean statement of the open problem was found.
-- **Forecasts against results:** five resolved, Brier 0.132. The miss was `F0-2` (0.65, outcome no):
-  the director believed corner searches had been published and had come up empty. They had not been
-  published at all, so "nobody reached the corners" was weaker evidence than it was taken for.
+- **Forecasts against results:** five resolved, Brier 0.0715 against the revision that merges (first
+  entered as 0.132). `F0-2` (0.65) first resolved no, then yes: the only search aimed at the corners
+  is one unreviewed submission posted on the day of the survey. Either way, "nobody reached the
+  corners" rested on far less published searching than the director had assumed.
 - **What it means:**
   - Proving that a new law exists does not require writing the law down. The closure of the entropy
     vectors is a convex cone, so excluding R7 or R8 from it forces a separating inequality to exist.

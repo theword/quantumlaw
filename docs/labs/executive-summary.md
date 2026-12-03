@@ -9,7 +9,7 @@ As of 2026-12-02, after `lab-0`. Rewritten at the end of every lab. Read this fi
 | The question | Do four-party quantum states obey an entropy inequality beyond strong subadditivity? |
 | Answer so far | Unknown. Nothing has been proven or computed here yet |
 | The question, sharpened | The known cone has eight families of corners. Six are reached. Two (R7, R8) are proven unreachable exactly. Can states approach them? |
-| Best trusted result | The survey: 106 sources, 20 sampled claims checked independently, 19 supported and none contradicted |
+| Best trusted result | The survey: 108 sources. Of 20 sentences sampled by the registered rule and checked independently, 20 were supported |
 | Lab queued | `lab-1`, the stability curve |
 | Time left | To 2027-03-02 |
 

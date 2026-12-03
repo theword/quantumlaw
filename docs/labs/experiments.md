@@ -62,6 +62,26 @@ years have produced no proof.
   Brier score on the five resolved: 0.132.
 - **Gate `G1` opened** on 2026-12-02 by the two lines above.
 
+### Corrections, 2026-12-02 (after review)
+
+- **`C0-1` was first scored on the wrong unit.** The rule registered above says sentences; the check
+  recorded above sampled lines, and one sampled line held no claim. That check does not establish
+  the registered verdict. The registered rule was then applied to the survey at commit `a687222`:
+  every run of source ids from line 112 on, with the sentence immediately before it, is one unit
+  (113 units), and units `round(k · 113 / 20)` for `k = 1 … 20` were taken (lines 126, 131, 139, 158,
+  163, 179, 188, 204, 206, 209, 212, 215, 224, 230, 243, 253, 259, 270, 277, 287). A second
+  independent checker opened the sources: **20 supported, none contradicted, none unchecked.**
+  **`C0-1`: worked**, on this second check. `G1` stays open on it. The first check stands as extra
+  evidence only.
+- **Forecast outcomes are final only against the survey revision that merges.** A source found
+  after the first scoring changes one of them: the survey now records a public numerical search
+  aimed at the unrealized corners, dated 2 December 2026 (self-published, unreviewed). Therefore
+  `F0-2` resolves **yes**, not no. With that, the Brier score on the five resolved forecasts is
+  0.0715 (it was entered above as 0.132). The same source reports a registered Lean checker for one
+  branch of the problem on an open-problems site; this has not been inspected, so `F0-4` stays no.
+- **The refutation of the 2004 linear conjecture** recorded in the journal is another group's
+  public result of 2 December 2026, confirmed here. It is not a claim of this lab.
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a
