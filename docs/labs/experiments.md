@@ -82,6 +82,45 @@ years have produced no proof.
 - **The refutation of the 2004 linear conjecture** recorded in the journal is another group's
   public result of 2 December 2026, confirmed here. It is not a claim of this lab.
 
+### Second correction, 2026-12-02 (after the review's recheck)
+
+- **The sentence sample above still was not the registered one.** Four of its 20 units were author
+  lists in the "Who used it" column of the proof-techniques table, which are not sentences. The
+  rule was applied a third time to the survey at commit `a687222`, counting only claim sentences:
+  every run of source ids from line 112 on, with the sentence immediately before it, leaving out
+  that one column (100 units), and taking units `round(k · 100 / 20)` for `k = 1 … 20`. Only 3 of
+  the 20 had been in the earlier sample. A third independent checker opened the cited sources for
+  each one, reading them as raw text: **20 supported, none contradicted, none unchecked.**
+  **`C0-1`: worked**, on this check alone. `G1` is open on it. The two earlier checks are extra
+  evidence and do not carry the verdict.
+- A "negative search" sentence (the author did not find something) counts as supported when the
+  checker, reading the same sources and searching once more, also did not find it.
+
+The 20 sentences, by their line in that revision:
+
+| # | Line | Sentence (opening words) |
+| --- | --- | --- |
+| 1 | 125 | A permutation-invariant entropy vector and a density operator supported in a symmetric tensor … |
+| 2 | 130 | Neither result bounds angular distance from either missing ray. |
+| 3 | 136 | The authors exhibit a formal vector satisfying all three which still violates the earlier … |
+| 4 | 149 | Winter’s lecture also discusses a classical register conditioned on quantum side information; … |
+| 5 | 160 | The unit in this row is $\log_2 3$ bits for this witness. |
+| 6 | 165 | Closure membership open. |
+| 7 | 183 | No numerical positive lower margin or best nontrivial value is given. |
+| 8 | 188 | The mixed GHZ example in Linden et al., Eq. (6), also violates Ingleton. |
+| 9 | 204 | The paper that proves the five-party precursor does not itself discuss the obstruction: this … |
+| 10 | 208 | An exact direct sum need not persist under a small entropic defect. |
+| 11 | 213 | In the trace-duality route a new operator estimate is still required. |
+| 12 | 224 | The earlier unpublished collaboration is acknowledged by Linden–Winter. |
+| 13 | 229 | Neither optimization targets the 15-coordinate R7/R8 directions. |
+| 14 | 241 | I did not find a second independent proof of the full 2026 extension. |
+| 15 | 246 | None of the three papers asserts unrestricted quantum validity. |
+| 16 | 256 | Neither argument passes through $\alpha=1$. |
+| 17 | 266 | The specific constrained theorem and exact ray obstruction are from the 2004 Linden–Winter … |
+| 18 | 271 | I did not find a Vienna entry for the unrestricted four-party von Neumann question. |
+| 19 | 278 | A source count cannot certify completeness for unpublished work, private searches, or the … |
+| 20 | 287 | Reproducing the BCWW witness is a check on signs and labelling before interpreting a search for … |
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a
