@@ -410,6 +410,42 @@ slips, the statements use `let` bindings, shared helper definitions and re-order
 and 24 chances is many. For `F5-5`: the writer gives the arithmetic for 61 and against 1 to 60
 in exact integers, but the statement has to encode a bound that the idea file gives in words.
 
+### Amendments, 2026-12-03 (after review, before any Lean was compiled or any fidelity reading made)
+
+The review of this registration found three rules that could not work as written, and read some
+statements against their rows. Nothing had been compiled or checked when these were added.
+
+- **No appended lines (replaces method step 2's second sentence).** A line appended to a frozen
+  file changes its hash, so the referee would certify a different file. Therefore each file goes
+  to the referee exactly as frozen. The referee must look up the sealed proposition and the
+  proof under the names `QuantumLaw.Claim` and `QuantumLaw.proof`; a referee that cannot is not
+  used for this lab.
+- **A repair is a new claim (replaces method step 3's second sentence).** A `Statement.lean`
+  that does not elaborate, or that fails the fidelity reading, keeps its id and its hash and is
+  recorded as that. Its replacement is a new claim with the next free id, names the registered
+  row it is meant to state, and gets its own fidelity reading from a model that did not write
+  it. A registered row is *satisfied* when the referee says `proven` on a statement that passed
+  the fidelity reading and that is either the row's own or a replacement registered for that
+  row. No person has approved any statement of this lab; the fidelity reading by a second model
+  stands in for that approval, and the record says so wherever a `proven` is reported.
+- **What the rules count.** `C5-1` is `worked` when every one of the 24 rows is satisfied.
+  `F5-1` is yes when every one of the 24 rows is satisfied. `F5-5` is yes when the row of `L019`
+  is satisfied. `F5-3` counts the referee's raw verdicts on packages with both files exactly as
+  first written, whatever the fidelity reading says of them.
+- **What counts as a false row.** `F5-2` uses the refutation rule of `C5-1`, and its evidence
+  includes any counter-instance recorded in this register with its date. A row is false only if
+  something the row itself states is false. If a sealed proposition requires more than its row
+  states and fails on the extra part, that is a fault of the statement and never a false row.
+- **Readings the review already made, for the fidelity reading to rule on.** `L019`: its row
+  says "corrects" and "repaired"; read both as proposed. Its sealed proposition compares
+  explicit integer expressions at 61 and at 1 to 60, and the bounds that tie those expressions
+  to `J` and `t` of `ideas/I004.md` are in comments only, so the fidelity reading must check
+  those bounds against the idea file before the row can be satisfied. `L017`: the proposition
+  assumes the recurrence for every natural `j`, where the row needs it only for `j < K`.
+  `L003`, `L004`, `L013`: the propositions require values that their rows do not state (a list
+  of 40 slacks; further profile values). These readings were made after `F5-4` was registered
+  at 0.50, and they do not change it.
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a

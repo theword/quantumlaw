@@ -10,6 +10,8 @@
   referee or read by a second model. The section "Finite findings with counter-instances" holds
   that model's readings of the idea files. They are leads to be confirmed or refuted by a model
   that did not write them, and none of them is a result.
+- **How to read a row:** the dated amendments under `lab-5` in `experiments.md` govern. In
+  particular, where a row says "corrects" or "repaired", read "proposes".
 - **Packages:** `lean/finite/L001/` to `L024/`, two files each (`Statement.lean`, `Proof.lean`),
   under the contract in `docs/contracts/claim-package.md`.
 
