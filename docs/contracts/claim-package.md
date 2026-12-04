@@ -48,11 +48,24 @@ proof printed.
 
 ## What comes out
 
-One JSON object per check, appended to the lab's events:
+One JSON object per check, appended to the lab's events (`docs/labs/lab-events.jsonl`). Every
+row of the events, whatever wrote it, starts with the same envelope:
 
 | Field | Meaning |
 | --- | --- |
-| `claim` | the claim's id (`L<nnn>`) |
+| `schema_version` | the version of this row format, `1` |
+| `id` | the event's own id, `E<n>-<nnn>` within lab `n`: unique and never reused, so a later row can name this one |
+| `kind` | what the row records. A referee's check is `referee_verdict` |
+| `recorded_at` | when the row was written to the events (UTC) |
+| `lab_id` | the lab the row belongs to (`lab-<n>`) |
+| `source` | which program or backfill wrote the row |
+| `supersedes` | only on a correction: the `id` of the row it replaces. The replaced row stays |
+
+A `referee_verdict` then carries:
+
+| Field | Meaning |
+| --- | --- |
+| `claim` | the id of the package that was checked: a claim (`L<nnn>`) or a control (`K<n>-<k>`, next section) |
 | `statement_sha256`, `proof_sha256` | exactly what was checked |
 | `statement_approval` | `null` when there is none; otherwise an object with `level` (`person` or `reading`) and `record` (the path, in the lab record, of the approval or the reading, which names the full statement hash) |
 | `result` | one word: `proven`, `denied` (it does not compile or does not prove the statement), `foul` (it broke a rule above), or `timeout` |
@@ -61,6 +74,22 @@ One JSON object per check, appended to the lab's events:
 | `referee` | which checker ran, and its version |
 | `second_kernel` | the separately implemented kernel that accepted the same exported proof, and its version; empty when none has |
 | `seconds`, `checked_at` | how long it took, and when (UTC) |
+
+## Controls
+
+A record in which every verdict is `proven` looks the same as the record of a referee that
+accepts everything. Therefore a lab that relies on a referee also sends it controls.
+
+- A control is a package that is known to be bad: a false statement, a `sorry`, a proof of
+  another claim, an added axiom. Its id is `K<n>-<k>` and its files are in `lean/controls/`.
+- A control is registered in `docs/labs/experiments.md`, with its hashes and its expected
+  result, before it is sent.
+- It is sent to the same referee, in the same way as a claim, and its check is recorded as a
+  `referee_verdict` with the control's id in `claim` and `statement_approval` `null`.
+- If a control comes back `proven`, no `proven` from that referee counts until the referee is
+  repaired and every package is checked again.
+- Controls show that the referee refused those packages. They do not show that it refuses every
+  bad package.
 
 ## Rules for the lab
 
