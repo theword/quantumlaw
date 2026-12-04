@@ -470,9 +470,12 @@ been compiled or checked when it was made, and none has been since.
 - **Where each row stands:** all 24 rows now have a statement at level `reading` (17 their own,
   7 a replacement). No row is satisfied: no referee has run.
 - **`L017`:** the registration's review read its hypothesis ("for every natural `j`") as
-  stronger than the row's `j < K`. The reader affirms the statement, with an argument that the
-  two are equivalent because the sequence is free and can be extended. That argument is in words
-  and is not in Lean. The statement stands at level `reading` on the reader's verdict.
+  stronger than the row's `j < K`. The reader affirms the statement. Its argument is about the two
+  universally quantified claims, "for every sequence, if the recurrence holds for every `j` then
+  the bound holds" and "for every sequence, if it holds for `j < K` then the bound holds": they
+  are equivalent because a sequence that meets the first `K` steps can be given a different tail
+  that meets all later ones. It is not a claim about one fixed sequence, for which the
+  recurrence can hold below `K` and fail at `K`. That argument is in words and is not in Lean. The statement stands at level `reading` on the reader's verdict.
 - **A correction by the reader to itself:** its first reading counted six values in the row of
   `L013`; the row names seven, as the writer of the replacement pointed out, and the second
   reading says so.
@@ -482,7 +485,7 @@ been compiled or checked when it was made, and none has been since.
   changed by it.
 - **Forecast `F5-4`** (the reading finds at least one statement that does not state its row,
   0.50): the event has occurred. Its outcome is entered on 2026-12-17 with the others.
-- **The reader on the writer's eleven findings** (`C5-2`): it confirms nine, finds that one
+- **The reader on the writer's eleven findings** (`C5-2`): it confirms eight, confirms one more (`F04`) only as a fault of wording, finds that one
   (`F07`) asks for a correction the record already contains, and cannot decide one (`F08`)
   from the repository. These remain proposals: no idea file or record is corrected here.
 

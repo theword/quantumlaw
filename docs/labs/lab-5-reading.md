@@ -9,6 +9,14 @@
   repository"; they were filed with this page, at `lean/finite/L025/` to `L031/`, and the hashes
   in the reading match the filed files. The reader's two Python scripts are not filed in the
   repository, so what they computed stands as the reader's report.
+- **Notes on the text below, 2026-12-03, from the review of this page** (the text itself is left
+  as written; none of these changes a verdict):
+  - `L002`: the reader's written expansion of the left side leaves out `Ing`. The sealed
+    statement includes it, and the identity balances only with it.
+  - `L014`: the reader's script checks unit and zero vectors for `m = 2` to `8` and random
+    inputs for `m = 2` to `39`, which is narrower than the range the text reports and enough
+    for the degree-two argument it gives.
+  - `L022`: "the other six pairs" are the six coordinates `C`, `D`, `AC`, `AD`, `BC`, `BD`.
 - **What a verdict here gives:** `affirms` gives the statement with that hash the approval level
   `reading` of `docs/contracts/claim-package.md`: read by a model, not approved by a person.
   It says nothing about whether Lean accepts a proof. No Lean had been run when these were made.
