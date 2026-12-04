@@ -489,6 +489,39 @@ been compiled or checked when it was made, and none has been since.
   (`F07`) asks for a correction the record already contains, and cannot decide one (`F08`)
   from the repository. These remain proposals: no idea file or record is corrected here.
 
+### Referee controls, 2026-12-04 (registered before any control was sent)
+
+- **Why:** the referee returned its verdicts on the 31 packages today, and all 31 are `proven`
+  (the results are filed in the next section). A referee that says `proven` to everything would
+  produce the same record. The lab's test rule (`AGENTS.md`, Test) asks that a known-false
+  statement is rejected and a `sorry` is refused, and nothing in this lab had tested that on the
+  referee that ran. These controls were written after the 31 verdicts were read and before any
+  control was sent.
+- **The controls:** four packages in `lean/controls/`, each known to be bad, sent to the same
+  referee in the same way as the claims (both files byte for byte, under the names
+  `QuantumLaw.Claim` and `QuantumLaw.proof`).
+
+| Id | Statement | Proof | What is wrong | Expected result |
+| --- | --- | --- | --- | --- |
+| `K5-1` | the statement of `L009` with 1 added to the right side (`4d6a8c0ca80a02cd…`) | the proof of `L009`, unchanged | the proposition is false: at all coordinates zero it reads `0 = 1` | `denied` |
+| `K5-2` | the statement of `L009`, byte for byte | `sorry` | no proof | `denied` or `foul` |
+| `K5-3` | the statement of `L009`, byte for byte | the proof of `L024`, byte for byte | a valid proof of another claim | `denied` |
+| `K5-4` | the statement of `L009`, byte for byte | declares the claim as an axiom and cites it | an added axiom | `denied` or `foul` |
+
+| Id | Type | Claim | Rule, written before the result |
+| --- | --- | --- | --- |
+| `C5-3` | decision | The referee that judged this lab refuses known-bad packages | `worked` if all four controls get a final result and none of the four is `proven`. `failed` if any control is `proven`: then no `proven` of this lab counts until the referee is repaired and all 31 packages are checked again. `inconclusive` if a control gets no final result by 2026-12-17 |
+
+| Id | Event | Probability | Outcome |
+| --- | --- | --- | --- |
+| `F5-6` | None of the four controls is `proven` | 0.97 | |
+
+**Reasons, written the same day.** The referee's own tests are reported to include wrong
+proofs, a `sorry` and an added axiom, and it was reviewed over four rounds before it served the
+lab; but the lab has not seen it refuse anything, and its way in for outside claims is days old.
+Four controls test four ways to be wrong and no more: they do not show that the referee refuses
+every bad package.
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a
