@@ -105,3 +105,33 @@ a dated amendment in `experiments.md`.
 | `L022` | `8fd449851824180157aa0ae0ac843c4c4d21c59efaf5044e11df7738b83e112a` |
 | `L023` | `ba99b54ef6db3e73418d668b9e904f67b76de66d174e1b60592a27691558b887` |
 | `L024` | `3895f688f0aac9805e12aacd919d89ad847c7f69970f8b589b11f242d857001f` |
+
+## Replacements, 2026-12-03
+
+The fidelity reading (`lab-5-reading.md`) found that seven statements do not state their rows.
+By the lab's rule a statement is never edited: each of the seven keeps its id and its hash, and
+a replacement is a new claim for the same registered row. The writer of the first 24 packages
+wrote the replacements, without running Lean; its note follows, unedited apart from the links.
+The reading then affirmed all seven.
+
+| New claim | Registered row | Change to the sealed proposition | What to check in the next reading |
+| --- | --- | --- | --- |
+| [L025](../../lean/finite/L025/Statement.lean) | L003 | Removed the separate profile entry I(A:C) = 2 and the equality to the list of 40 elemental slacks for R7. | The basic inequalities and the 12 listed values include N = 46 and 2F₂ = −2. I(A:C) still enters the formula for R₂. |
+| [L026](../../lean/finite/L026/Statement.lean) | L004 | Removed the separate profile entry I(A:C) = 2 and the equality to the list of 40 elemental slacks for R8. | The basic inequalities and the 12 listed values include N = 60 and 2F₂ = −2. I(A:C) still enters the formula for R₂. |
+| [L027](../../lean/finite/L027/Statement.lean) | L011 | Added that the printed R7 has a nonzero ABCD coordinate and satisfies all 18 active equations. The proportionality implication uses the same equations. | Read the 15 witness coordinates in mask order. Its last coordinate is 2. This witness and the 14 proportionality equations give a one-dimensional kernel. |
+| [L028](../../lean/finite/L028/Statement.lean) | L012 | Added that the printed R8 has a nonzero ABCD coordinate and satisfies all 15 active equations. The proportionality implication uses the same equations. | Read the 15 witness coordinates in mask order. Its last coordinate is 2. This witness and the 14 proportionality equations give a one-dimensional kernel. |
+| [L029](../../lean/finite/L029/Statement.lean) | L013 | Removed N = 70, I(A:C) = 3, 2F₂ = 11, ZY = −1, ZY₈ = 6 and R₂ = −1 from the witness profile. | The reading says “six” entries remain. The row names seven, all retained in the order M, x, y, z, d₁, d₂, Ing. The basic inequalities still apply. |
+| [L030](../../lean/finite/L030/Statement.lean) | L018 | Replaced the exact scaled margin of 442 and its positivity with a direct strict comparison between the scaled ceiling and 20642. | Both sides use units of 1/1000 per copy. The first conjunct still computes the budget bound from 23, 2 and 358. |
+| [L031](../../lean/finite/L031/Statement.lean) | L019 | Removed the equality fixing the scaled lower gap at 60. | The lower gap is strictly positive at k = 61. The upper gap is strictly negative at every k from 1 through 60. The bounds on J and t come from I004. |
+
+The changes were reviewed by hand against the registered rows. Python copied and edited source text. No Lean invocation, compilation or tests were run. Independent fidelity readings and referee verdicts are pending.
+
+| New claim | States the row of | SHA-256 of `Statement.lean` |
+| --- | --- | --- |
+| `L025` | `L003` | `3e55b41158c05e1a27d79e49881e1c0b9c8b2ce37555acb454b562fedfd27f9b` |
+| `L026` | `L004` | `26d8e80bab524471d8e8a25a4ca79ece7f0c6d1bed470d5ae67f6ac5878567ea` |
+| `L027` | `L011` | `21a61eb33f60353566fa3f609c2b6d04655eb45cd0ac15e14d54a509edaec299` |
+| `L028` | `L012` | `c335984f4af16157c71ec99a0abd59200bd93aa4daaacc24c2cc5036b0837fca` |
+| `L029` | `L013` | `39bda5696d18175a18124be90b43400d685c933f6d378d2d76089d4a184af6ba` |
+| `L030` | `L018` | `25ea5f86e2de58bb6eadebff7cbdadc6b2bdb4d18ae6f6521bbae168410b3946` |
+| `L031` | `L019` | `316ffc2b812e027e69d651e8f1ffd25d5427bd0f545517557c77d413f8984c08` |
