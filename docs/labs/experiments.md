@@ -10,7 +10,7 @@ are never deleted. Nothing registered is edited afterwards; an amendment is a da
 | `lab-0` | What is already known about the four-party problem, and which attack is both new and plausible? | `done` | `C0-1` worked; the survey is the base for planning |
 | `lab-1` | When the two Markov defects are small but not zero, how large can the Linden–Winter gap be, and does that depend on the local dimension? | `queued` | |
 | `lab-2` | Can a route to the stability bound `T1` survive attack, and on which restricted class of states can the bound be proven first? | `done` | `C2-1` worked: one route stands, two are refuted, and a restricted bound survived three attacks |
-| `lab-3` | Is the extension lemma of idea `I001` true? | `queued` | |
+| `lab-3` | Is the extension lemma of idea `I001` true? | `running` | |
 
 - **2026-12-03, amendment.** A person chose the direction: prove that a new law exists, and spend
   nothing on a numerical search for the corners (`feedback.md`). Therefore `lab-1` is `parked` as
@@ -252,6 +252,51 @@ in public this week and the tools are now widely available, but that work report
 - **`F2-3`, `F2-4`, `F2-5`:** unresolved; they resolve on 2027-03-02.
 - **Brier score** on the seven forecasts resolved so far (five of `lab-0`, two here): 0.1568. The
   two new terms are 0.49 (`F2-1`: 0.30 given to an event that happened on the first day) and 0.25.
+
+## lab-3: is the extension lemma true?
+
+- **Registered:** 2026-12-03, before any text of this round was written or read.
+- **The lemma, `E1`:** the extension lemma of `ideas/I001.md`, Route, step 4, exactly as filed at
+  commit `650e958`, with the definitions of `T`, `U`, `L` and the entropy symmetry in its step 2.
+  Its necessary consequence, `I001` equation (5): for every state and every integer `m ≥ 1`,
+  `F_m = Ing + I(A:B)/m + (1 + (11/2)(m − 1)) · (d1 + d2) ≥ 0`.
+- **The first class beyond classical labels, `𝒞`:** states in which `C` is classical,
+  `ρ = Σ_c p_c |c⟩⟨c|_C ⊗ ρ^c_ABD`, with `A`, `B`, `D` arbitrary quantum systems.
+- **Method:** three models work alone, each on one task, all with the merged record of `lab-2`
+  open to them. One tries to refute `E1`. One tries to prove `T1`, or `E1`, on `𝒞`, or to find
+  what stops it there. One attacks the two-replica case of `E1` for general states, in either
+  direction. A model that did not write a text attacks it, seeing that text alone.
+- **Budget:** models on subscription only. No rented machine. A stress test runs on one laptop,
+  in under ten minutes.
+- **Ends:** 2026-12-10.
+
+### Claims
+
+| Id | Type | Claim | Rule, written before the result |
+| --- | --- | --- | --- |
+| `C3-1` | decision | The round changes what is known about `E1` | `worked` if, by 2026-12-10, an attack fails to break either (a) a refutation of `E1` by an explicit family of states, or (b) a complete written proof of `E1` or of `T1` on a class that contains a state outside all three classes of `lab-2` (class (2) of `I001` and its two faces, `𝒦̄` of `I002`, `K` of `I003`) with `Ing < 0`. `failed` if every text of the round is broken by its attack. Otherwise `inconclusive` |
+| `C3-2` | exploration | What the next lab should ask | no rule: it may only propose the next lab's question |
+
+### Forecasts
+
+Each is a yes or no event, resolved on 2026-12-10 from the idea files of this round.
+
+| Id | Event | Probability | Outcome |
+| --- | --- | --- | --- |
+| `F3-1` | `E1`, as filed, is refuted by an explicit family of states, and a model that did not write the refutation fails to break it | 0.30 | |
+| `F3-2` | An idea of this round holds a complete written proof of `T1` on a class that contains a state in `𝒞` outside all three classes of `lab-2` with `Ing < 0`, and a model that did not write it fails to break it | 0.15 | |
+| `F3-3` | A state with `F_m < 0` for some `m` is found and confirmed in exact or interval arithmetic | 0.03 | |
+| `F3-4` | At least one text of this round is broken by its attack in a claim its writer marked as proven | 0.40 | |
+
+**Reasons, written the same day.** For `F3-1`: `E1` fixes its loss rates with coefficient one, and
+two neighbouring lemmas fell on the first day to families nobody had in mind; against that, `E1`
+survived one attack and the locking family, and refuting it needs a bound over every number of
+copies and every channel. For `F3-2`: on `𝒞` a conditional copy of `C` means measuring `A` and `B`,
+which disturbs them, and `I003` reports it could not do this case; but the class has structure
+(copies of `C` itself are free) that no one has yet used with a budget. For `F3-3`: small
+dimensions were searched in `lab-2` without a violation, and a violation would be a new result
+about quantum states in its own right. For `F3-4`: in `lab-2` no proven claim was broken, but
+this round asks for harder statements.
 
 ## Gates
 
