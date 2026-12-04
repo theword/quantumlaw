@@ -9,9 +9,10 @@ quantumlaw is an open lab with one question: **do four-party quantum states obey
 that does not follow from strong subadditivity?** It attacks the question with numerical search,
 language models that propose ideas, and the Lean 4 proof checker as the only judge.
 
-Status (2026-12-02): started today. There is no code and no Lean project yet; the literature survey
-is being written. The lab is time-boxed: it stops on **2027-03-02** whatever it has found, and
-writes down what it learned.
+Status (2026-12-03): the survey is done and two rounds of ideas are filed and attacked. The first
+Lean claim packages are written (`lean/finite/`, 24 finite claims) and none is checked yet, so
+nothing is proven in Lean. There is no search code. The lab is time-boxed: it stops on
+**2027-03-02** whatever it has found, and writes down what it learned.
 
 ## The objective
 
@@ -225,9 +226,9 @@ quantumlaw/
 │   ├── labs/            what did we do and learn? the lab record
 │   └── plan.html        what is the plan?         planned
 ├── ideas/               what are we trying?       one file per idea, from TEMPLATE.md
-├── lean/                what is proven?           planned
-│   ├── finite/            core Lean only: certificates, corners, sealed statements
-│   └── analytic/          Mathlib: the frozen statement file, the moves
+├── lean/                what is proven?
+│   ├── finite/            core Lean only: one folder per claim, L<nnn>/Statement.lean and Proof.lean
+│   └── analytic/          Mathlib: the frozen statement file, the moves   planned
 └── search/              what do the numbers say?  planned, and gated
 ```
 
@@ -238,7 +239,7 @@ quantumlaw/
 | `docs/contracts/` | the seams between engines | a contract changes in its own pull request, before the code that uses it |
 | `docs/labs/` | the lab record, and one page per lab | registered rows are never edited |
 | `ideas/` | one Markdown file per idea, named by its id | a refuted idea stays, with its counterexample |
-| `lean/finite/` | claims that need integers and fractions only | imports nothing outside core Lean, so any core-Lean referee can check it |
+| `lean/finite/` | claims that need integers and fractions only, one folder per claim | imports nothing outside core Lean, so any core-Lean referee can check it; a `Statement.lean` is frozen by its hash in `docs/labs/` |
 | `lean/analytic/` | claims about every quantum state | pins its Mathlib commit; holds the frozen statement file |
 | `search/` | numerical code (Python: uv, `ruff format`, `ruff check`, `mypy --strict`) | writes events, never the registry |
 

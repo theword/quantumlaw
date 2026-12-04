@@ -12,6 +12,7 @@ are never deleted. Nothing registered is edited afterwards; an amendment is a da
 | `lab-2` | Can a route to the stability bound `T1` survive attack, and on which restricted class of states can the bound be proven first? | `done` | `C2-1` worked: one route stands, two are refuted, and a restricted bound survived three attacks |
 | `lab-3` | Is the extension lemma of idea `I001` true? | `done` | |
 | `lab-4` | Does every state with `Ing < 0` admit a cheap copy of one of `A`, `B`, `C` over the other two, under a budget charged against the loss of `Ing`? | `queued` | |
+| `lab-5` | Do the finite facts the lab's arguments rest on hold when they are stated in core Lean and judged by a core-Lean referee? | `running` | |
 
 - **2026-12-03, amendment.** A person chose the direction: prove that a new law exists, and spend
   nothing on a numerical search for the corners (`feedback.md`). Therefore `lab-1` is `parked` as
@@ -341,6 +342,117 @@ this round asks for harder statements.
   has no rule for resolving early. They are what the round's idea files show on 2026-12-03.
 - **Brier score**, provisional, on eleven forecasts (seven resolved, four provisional): 0.1780. The four new terms are 0.49
   (`F3-1`), 0.01 (`F3-2`), 0.0009 (`F3-3`) and 0.36 (`F3-4`).
+
+## lab-5: the finite claims in Lean
+
+- **Registered:** 2026-12-03, before any Lean file of this lab was compiled, checked or read by a
+  second model. The model that wrote the packages was told not to run Lean and reports that it
+  did not.
+- **Why now:** after two rounds the lab holds several attacked arguments in words and nothing in
+  Lean, and the lab's first research rule is that a proof is what Lean accepts. The arguments
+  rest on exact finite facts (linear identities among entropies, certificates that an expression
+  is a sum of named conditional mutual informations, arithmetic on the two unreached corners),
+  and those need integers only.
+- **The claims:** the 24 rows `L001` to `L024` of `docs/labs/lab-5.md`, each with a package in
+  `lean/finite/`. The registered content of a claim is its row ("Claim in lab notation"). Its
+  `Statement.lean` is frozen at the hash listed on that page.
+- **Method:**
+  1. *Fidelity.* A model that did not write the packages reads every `Statement.lean` against its
+     row and its source, and says whether the Lean proposition states the row, no more and no
+     less. The kernel cannot check this, so a `proven` counts only for a statement that passed.
+  2. *Referee.* Each package goes to a core-Lean referee that honors
+     `docs/contracts/claim-package.md`. If the referee expects the sealed proposition and the
+     proof under names of its own, the lab appends one line to each file that defines those
+     names from `QuantumLaw.Claim` and `QuantumLaw.proof`, and records the hash of the frozen
+     file and of the file as sent.
+  3. *Repairs.* `Proof.lean` may be rewritten any number of times. A `Statement.lean` that does
+     not elaborate, or that fails the fidelity reading, is repaired once the fault is written
+     down: the repair is a dated amendment here with the new hash, and the claim counts as
+     repaired. A row whose mathematics is false is never repaired into a true one: it is
+     recorded as false, with its counter-instance.
+- **What this lab cannot show:** nothing here is about quantum states. Every claim is a fact
+  about integers. A `proven` says that the algebra under an argument is right, and it leaves
+  the argument's analytic steps where they were: in words.
+- **Budget:** models on subscription only, and a referee on a machine that already exists. No
+  rented machine.
+- **Ends:** 2026-12-17.
+
+### Claims
+
+| Id | Type | Claim | Rule, written before the result |
+| --- | --- | --- | --- |
+| `C5-1` | decision | The finite base of the lab's arguments is checked | First, `failed` if, by 2026-12-17, any of the 24 rows is shown false as written in its row (an integer counter-instance, or a referee's `proven` on its negation). Otherwise `worked` if every one of the 24 claims has a referee's `proven` on a statement that passed the fidelity reading. Otherwise `inconclusive` |
+| `C5-2` | exploration | What the writer's eleven findings (`F01` to `F11` of `docs/labs/lab-5.md`) say about the record | no rule: a finding may only propose a correction, and a correction enters the record only after a model that did not write the finding confirms it |
+
+### Forecasts
+
+Each is a yes or no event, resolved on 2026-12-17 from the referee's verdicts and the fidelity
+reading.
+
+| Id | Event | Probability | Outcome |
+| --- | --- | --- | --- |
+| `F5-1` | Every one of the 24 claims has a referee's `proven` on a statement that passed the fidelity reading | 0.40 | |
+| `F5-2` | At least one of the 24 rows is shown false as written in its row | 0.07 | |
+| `F5-3` | At least 12 of the 24 packages get `proven` with both files exactly as first written (the appended naming lines aside) | 0.35 | |
+| `F5-4` | The fidelity reading finds at least one `Statement.lean` that does not state its row | 0.50 | |
+| `F5-5` | `L019` gets `proven` on a statement that passed the fidelity reading (the first positive integer `k` at which the two budgets conflict at `c = 5` is 61, where `ideas/I004.md` files 62) | 0.70 | |
+
+**Reasons, written the same day.** For `F5-1`: the facts are linear algebra over the integers,
+which a decision procedure settles, and the writer checked its algebra in exact arithmetic; but
+the files were written without a compiler, two packages carry proofs of more than twelve thousand
+characters, the referee has a time limit per stage, and the referee's way in for outside claims
+is being built this week and may not be ready. For `F5-2`: every row was checked by its writer
+in integers, and the errors it found in the idea files were kept out of the rows; an error
+shared by the source and the writer is what remains. For `F5-3`: Lean written blind usually
+fails on a detail of syntax or on a tactic that does not close the goal, and the tactics used
+here are few and plain. For `F5-4`: stating a claim in a formal language is where meaning
+slips, the statements use `let` bindings, shared helper definitions and re-ordered coordinates,
+and 24 chances is many. For `F5-5`: the writer gives the arithmetic for 61 and against 1 to 60
+in exact integers, but the statement has to encode a bound that the idea file gives in words.
+
+### Amendments, 2026-12-03 (after review, before any Lean was compiled or any fidelity reading made)
+
+The review of this registration found three rules that could not work as written, and read some
+statements against their rows. Nothing had been compiled or checked when these were added.
+
+- **No appended lines (replaces method step 2's second sentence).** A line appended to a frozen
+  file changes its hash, so the referee would certify a different file. Therefore each file goes
+  to the referee exactly as frozen. The referee must look up the sealed proposition and the
+  proof under the names `QuantumLaw.Claim` and `QuantumLaw.proof`; a referee that cannot is not
+  used for this lab.
+- **A repair is a new claim (replaces method step 3's second sentence).** A `Statement.lean`
+  that does not elaborate, or that fails the fidelity reading, keeps its id and its hash and is
+  recorded as that. Its replacement is a new claim with the next free id, names the registered
+  row it is meant to state, and gets its own fidelity reading from a model that did not write
+  it. A registered row is *satisfied* when the referee says `proven` on a statement that passed
+  the fidelity reading and that is either the row's own or a replacement registered for that
+  row. No person has approved any statement of this lab; the fidelity reading by a second model
+  stands in for that approval, and the record says so wherever a `proven` is reported.
+- **Approval follows the contract (added after the review's recheck; replaces the last sentence
+  of the amendment above).** A model's reading does not stand in for a person's approval. The
+  contract now names two levels (`docs/contracts/claim-package.md`, "Who approved the
+  statement"). A row of this lab is satisfied at level `reading`: a model that did not write the
+  statement affirms that the file with that hash states the row, no more and no less. A reading
+  that finds a difference or cannot decide gives no level. Every report of this lab's results
+  says "statement read by a model, not approved by a person", and nothing from this lab is
+  reported outside the lab as proven on that level.
+- **What the rules count.** `C5-1` is `worked` when every one of the 24 rows is satisfied.
+  `F5-1` is yes when every one of the 24 rows is satisfied. `F5-5` is yes when the row of `L019`
+  is satisfied. `F5-3` counts the referee's raw verdicts on packages with both files exactly as
+  first written, whatever the fidelity reading says of them.
+- **What counts as a false row.** `F5-2` uses the refutation rule of `C5-1`, and its evidence
+  includes any counter-instance recorded in this register with its date. A row is false only if
+  something the row itself states is false. If a sealed proposition requires more than its row
+  states and fails on the extra part, that is a fault of the statement and never a false row.
+- **Readings the review already made, for the fidelity reading to rule on.** `L019`: its row
+  says "corrects" and "repaired"; read both as proposed. Its sealed proposition compares
+  explicit integer expressions at 61 and at 1 to 60, and the bounds that tie those expressions
+  to `J` and `t` of `ideas/I004.md` are in comments only, so the fidelity reading must check
+  those bounds against the idea file before the row can be satisfied. `L017`: the proposition
+  assumes the recurrence for every natural `j`, where the row needs it only for `j < K`.
+  `L003`, `L004`, `L013`: the propositions require values that their rows do not state (a list
+  of 40 slacks; further profile values). These readings were made after `F5-4` was registered
+  at 0.50, and they do not change it.
 
 ## Gates
 
