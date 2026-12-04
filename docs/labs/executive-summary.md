@@ -12,7 +12,7 @@ As of 2026-12-03, after `lab-2`. Rewritten at the end of every lab. Read this fi
 | Direction | Chosen by a person on 2026-12-03: prove that a new law exists. No search for corners |
 | Best result so far | Arguments in words, not yet in Lean: the stability bound `T1` holds, with `f(δ) = 2√δ`, on states where `C` is correlated with `AB` only through classical labels. Each of `ideas/I001`, `I002`, `I003` proves it on its own class of such states, and none was broken by its attack (three attacks, by two models; the constant for `I002` is its attacker's). `I001` alone also proves it for every state with one defect exactly zero. Part of this is prior work [P109] |
 | What blocks the general case | Copying `C`. Two proposed lemmas for it are refuted; one stands (`I001`, the extension lemma) |
-| Lab queued | `lab-3`: is that lemma true? |
+| Lab running | `lab-3`: is that lemma true? Registered 2026-12-03, ends 2026-12-10 |
 | Time left | To 2027-03-02 |
 
 ## What is decided
