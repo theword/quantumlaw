@@ -428,6 +428,14 @@ statements against their rows. Nothing had been compiled or checked when these w
   the fidelity reading and that is either the row's own or a replacement registered for that
   row. No person has approved any statement of this lab; the fidelity reading by a second model
   stands in for that approval, and the record says so wherever a `proven` is reported.
+- **Approval follows the contract (added after the review's recheck; replaces the last sentence
+  of the amendment above).** A model's reading does not stand in for a person's approval. The
+  contract now names two levels (`docs/contracts/claim-package.md`, "Who approved the
+  statement"). A row of this lab is satisfied at level `reading`: a model that did not write the
+  statement affirms that the file with that hash states the row, no more and no less. A reading
+  that finds a difference or cannot decide gives no level. Every report of this lab's results
+  says "statement read by a model, not approved by a person", and nothing from this lab is
+  reported outside the lab as proven on that level.
 - **What the rules count.** `C5-1` is `worked` when every one of the 24 rows is satisfied.
   `F5-1` is yes when every one of the 24 rows is satisfied. `F5-5` is yes when the row of `L019`
   is satisfied. `F5-3` counts the referee's raw verdicts on packages with both files exactly as
