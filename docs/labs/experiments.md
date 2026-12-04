@@ -454,6 +454,41 @@ statements against their rows. Nothing had been compiled or checked when these w
   of 40 slacks; further profile values). These readings were made after `F5-4` was registered
   at 0.50, and they do not change it.
 
+### The fidelity reading, 2026-12-03 (before any Lean was compiled)
+
+Method step 1 is done, and is filed as written in `docs/labs/lab-5-reading.md`. No Lean had
+been compiled or checked when it was made, and none has been since.
+
+- **First reading, the 24 registered statements:** 17 `affirms`, 7 `differs`, 0 `cannot decide`.
+  The seven that differ are `L003`, `L004`, `L013`, `L018`, `L019` (each requires something its
+  row does not state, and the reader computed each extra value to be true) and `L011`, `L012`
+  (each states less than its row: the row's "rank 14" also needs the printed corner to satisfy
+  the active forms). These seven keep their ids and hashes and can satisfy no row.
+- **Replacements:** `L025` to `L031`, in that order for the rows of `L003`, `L004`, `L011`,
+  `L012`, `L013`, `L018`, `L019`, written by the writer of the first packages without running
+  Lean. Their hashes are on `docs/labs/lab-5.md`. The second reading affirms all seven.
+- **Where each row stands:** all 24 rows now have a statement at level `reading` (17 their own,
+  7 a replacement). No row is satisfied: no referee has run.
+- **`L017`:** the registration's review read its hypothesis ("for every natural `j`") as
+  stronger than the row's `j < K`. The reader affirms the statement. Its argument is about the two
+  universally quantified claims, "for every sequence, if the recurrence holds for every `j` then
+  the bound holds" and "for every sequence, if it holds for `j < K` then the bound holds": they
+  are equivalent because a sequence that meets the first `K` steps can be given a different tail
+  that meets all later ones. It is not a claim about one fixed sequence, for which the
+  recurrence can hold below `K` and fail at `K`. That argument is in words and is not in Lean. The statement stands at level `reading` on the reader's verdict.
+- **A correction by the reader to itself:** its first reading counted six values in the row of
+  `L013`; the row names seven, as the writer of the replacement pointed out, and the second
+  reading says so.
+- **The reader on the row of `L019`:** it checked the bounds that the statement carries only in
+  comments against `ideas/I004.md` and reports that they hold, and that an independent
+  evaluation also gives 61. This is a model's reading and arithmetic; the idea file is not
+  changed by it.
+- **Forecast `F5-4`** (the reading finds at least one statement that does not state its row,
+  0.50): the event has occurred. Its outcome is entered on 2026-12-17 with the others.
+- **The reader on the writer's eleven findings** (`C5-2`): it confirms eight, confirms one more (`F04`) only as a fault of wording, finds that one
+  (`F07`) asks for a correction the record already contains, and cannot decide one (`F08`)
+  from the repository. These remain proposals: no idea file or record is corrected here.
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a
