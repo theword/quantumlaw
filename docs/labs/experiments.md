@@ -10,7 +10,8 @@ are never deleted. Nothing registered is edited afterwards; an amendment is a da
 | `lab-0` | What is already known about the four-party problem, and which attack is both new and plausible? | `done` | `C0-1` worked; the survey is the base for planning |
 | `lab-1` | When the two Markov defects are small but not zero, how large can the Linden–Winter gap be, and does that depend on the local dimension? | `queued` | |
 | `lab-2` | Can a route to the stability bound `T1` survive attack, and on which restricted class of states can the bound be proven first? | `done` | `C2-1` worked: one route stands, two are refuted, and a restricted bound survived three attacks |
-| `lab-3` | Is the extension lemma of idea `I001` true? | `running` | |
+| `lab-3` | Is the extension lemma of idea `I001` true? | `done` | |
+| `lab-4` | Does every state with `Ing < 0` admit a cheap copy of one of `A`, `B`, `C` over the other two, under a budget charged against the loss of `Ing`? | `queued` | |
 
 - **2026-12-03, amendment.** A person chose the direction: prove that a new law exists, and spend
   nothing on a numerical search for the corners (`feedback.md`). Therefore `lab-1` is `parked` as
@@ -283,10 +284,10 @@ Each is a yes or no event, resolved on 2026-12-10 from the idea files of this ro
 
 | Id | Event | Probability | Outcome |
 | --- | --- | --- | --- |
-| `F3-1` | `E1`, as filed, is refuted by an explicit family of states, and a model that did not write the refutation fails to break it | 0.30 | |
-| `F3-2` | An idea of this round holds a complete written proof of `T1` on a class that contains a state in `𝒞` outside all three classes of `lab-2` with `Ing < 0`, and a model that did not write it fails to break it | 0.15 | |
-| `F3-3` | A state with `F_m < 0` for some `m` is found and confirmed in exact or interval arithmetic | 0.03 | |
-| `F3-4` | At least one text of this round is broken by its attack in a claim its writer marked as proven | 0.40 | |
+| `F3-1` | `E1`, as filed, is refuted by an explicit family of states, and a model that did not write the refutation fails to break it | 0.30 | provisional: yes |
+| `F3-2` | An idea of this round holds a complete written proof of `T1` on a class that contains a state in `𝒞` outside all three classes of `lab-2` with `Ing < 0`, and a model that did not write it fails to break it | 0.15 | not scored (see the amendment); for the named domain, provisional: no |
+| `F3-3` | A state with `F_m < 0` for some `m` is found and confirmed in exact or interval arithmetic | 0.03 | provisional: no |
+| `F3-4` | At least one text of this round is broken by its attack in a claim its writer marked as proven | 0.40 | provisional: yes |
 
 **Reasons, written the same day.** For `F3-1`: `E1` fixes its loss rates with coefficient one, and
 two neighbouring lemmas fell on the first day to families nobody had in mind; against that, `E1`
@@ -319,6 +320,27 @@ this round asks for harder statements.
   shows identical copies of a classical `C` within budget when `S(C|AB)` is small. What is open
   on `𝒞` is the opposite regime, `S(C|AB)` large against `d1 + d2`, where a replica must be
   conditionally independent given quantum `A` and `B`.
+
+### Results, 2026-12-03
+
+- **Ran:** three texts written apart (`I004` Codex, `I005` Claude Opus, `I006` Claude Fable), each
+  attacked by a model that did not write it (`I004` by Claude Opus, `I005` and `I006` by Codex).
+  The attacks are filed inside the idea files. All three texts and attacks were finished on
+  2026-12-03, so the round closed that day and no further idea file of this round will appear.
+- **The answer to the lab's question: no.** `E1` as filed is false (`I004`).
+- **`C3-1`: worked**, by kind (a): the refutation of `E1` in `I004`, by the explicit family `Ψ_k`,
+  survived its attack. No claim of kind (b) or (c) was made: `I005` does not prove `T1` on all of
+  `𝒞` or of `𝒞_cc`, and `I006` proves `F_2 ≥ 0` on two sets of states, not for every state.
+- **`C3-2`** proposes `lab-4` (the journal has the reasons).
+- **`F3-1`: yes.** **`F3-2`, for the named domain (0.10): no.** **`F3-3`: no**: no state with
+  `F_m < 0` was found by any writer or attacker. **`F3-4`: yes**: the Verdict of `I005` lists as
+  proven that its class `𝒞_H(K)` is strictly smaller than `𝒞`, and that every construction
+  that measures `A` or `B` loses a fixed fraction on its family; its attack refutes both as
+  worded (the class is not inside `𝒞`; the loss bound holds for entanglement-breaking channels).
+- **All four outcomes are provisional until 2026-12-10,** the registered date: the registration
+  has no rule for resolving early. They are what the round's idea files show on 2026-12-03.
+- **Brier score**, provisional, on eleven forecasts (seven resolved, four provisional): 0.1780. The four new terms are 0.49
+  (`F3-1`), 0.01 (`F3-2`), 0.0009 (`F3-3`) and 0.36 (`F3-4`).
 
 ## Gates
 

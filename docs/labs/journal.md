@@ -13,7 +13,90 @@ new.
 
 | Forecasts resolved | Brier score |
 | --- | --- |
-| 7 | 0.1568 |
+| 11 (four provisional until 2026-12-10) | 0.1780 |
+
+## lab-3: is the extension lemma true? (done, 2026-12-03)
+
+- **Ran:** three models, each alone and each with the record of `lab-2` open: one asked to refute
+  `E1`, one to prove `T1` where `C` is classical, one to settle the two-replica case. Each text
+  was attacked by a model that did not write it. Ideas `I004`, `I005`, `I006`.
+- **Found:**
+  - **`E1` is false** (`I004`, attacked by Claude Opus, which found every step to hold). The
+    family: pure states in which `A`, `B` and `C` each hold the same signal in one of two mutually
+    unbiased bases and `D` holds the label. Because the state is pure, a replica can only be made
+    from what the three channels leak, and an uncertainty relation with quantum memory [P113]
+    bounds what a leak can carry. For every number of copies, all channels and every extension
+    with the symmetry between `Z_0` and one replica, `J_0/n ≤ (4k+1)/5`; at `k = 25` and every `0 < η ≤ 0.001` the
+    first budget needs at least 20.642 bits per copy, above that ceiling of 20.2. No finite coefficient on the defects rescues it.
+    The attacker adds that the same proof covers every `m ≥ 2`. On this family `Ing > 0`, so
+    `T1` is untouched.
+  - **What is left of that route** (the attack inside `I004`, reviewed by nobody else): `E1`
+    restricted to states with `Ing < 0` is also false, by tensoring `Ψ_k` onto an exact classical
+    state with a negative Ingleton value. For the stronger restriction to `Ing < −t` the attack's
+    example uses a four-qubit state known only in floating point, so by rule 3 that refutation is
+    not certified. A weakening that charges the first budget
+    against `Ing_0 − n·Ing(ρ)` is not refuted; it is automatically met wherever
+    `Ing ≥ −t − ηN`.
+  - **A bound on a whole face, with no label assumed** (`I006` Th2, attacked by Codex): every
+    four-party state with `I(A:B|C) = 0` satisfies `Ing ≥ −d1/K − ((K+1)/2)·d2` and its mirror for
+    every integer `K ≥ 1`, in particular `Ing ≥ −(d1 + d2)`. That is `T1` on this face with the linear
+    `f(δ) = 2δ`. The proof copies `B` over `AC`, where every earlier text copied `C` over `AB`.
+    The text notes that both families which refuted the lemmas of `I002` and `I003` lie on this
+    face.
+  - **The Zhang–Yeung inequality on three faces** (`I006` C3): it holds for every state in which
+    at least one of `I(A:B|C)`, `I(A:C|B)`, `I(B:C|A)` is zero. For the last two the attack closes
+    the proof by the mirror of Th1.
+  - **A constrained inequality** (`I006` C4): `I(A:B|C) = 0` and `I(B:C|A) = 0` imply `Ing ≥ 0`.
+    The attack confirms that the entropy inequalities listed in the text (Linden–Winter Theorem 1,
+    Cadney–Linden–Winter (46) to (48) at `n = 1` and (48) at `n = 0`, Majenz Theorem 2.9, with the
+    basic inequalities, under every relabelling with the purifier) do not imply it. The attack also shows it is the quantum
+    analogue of a known classical inequality [P022] and follows in a few lines from an earlier
+    structure theorem [P111]. It found no earlier explicit statement and leaves priority open.
+  - **The Zhang–Yeung inequality on a second class** (`I006` Th1): on the class `𝒫̄_AC`, which
+    contains every state with `A` and `C` classical and `B`, `D` quantum. `T1` is not proven
+    there.
+  - **A bound with a price** (`I005` Theorem H, attacked by Codex): for every state and every
+    classical label `L` in an extension with `C` independent of `AB` given `L`,
+    `Ing ≥ −√(2 · I(A:B) · (d1 + d2 + 2κ)) − 3κ` with `κ = I(L:CD|AB)`. The attack shows that for
+    every `K > 0` this covers a state with `Ing < 0` whose conditional `AB` states do not
+    commute, so it reaches beyond labels that can be read from `AB`.
+  - **A conjecture that fell** (`I005` Conjecture Q): "when `C` is classical and every block is
+    pure, `Ing ≥ 0`" is false, by an exact state with four labels and three qubits,
+    `Ing ≈ −0.1226` bits. The writer's search on qubits and qutrits had missed it.
+  - **Both unreached corners violate the two-replica inequality.** `F_2 = −1` on R7 and on R8 in
+    a suitable labelling (`I006`, confirmed by its attack on Linden and Winter's table, and by
+    the director on the survey's table over all labellings). The same calculation gives the
+    Zhang–Yeung expression the value −2 on both.
+  - **A sharper necessary condition for any lemma of this kind** (`I006` P6, with a step
+    supplied by its attack): `E1` at `m = 2` would have implied
+    `Ing + I(A:B|C) + 8(d1 + d2) ≥ 0` for every state.
+- **Forecasts against results:** `F3-1` (0.30) yes; `F3-2` (0.10 for the named domain) no;
+  `F3-3` (0.03) no; `F3-4` (0.40) yes; all four provisional until the registered date,
+  2026-12-10. Brier on eleven, provisional: 0.1780.
+- **What it means:**
+  - Three general lemmas that reduce `T1` to copying `C` have been proposed (in `I001`, `I002`
+    and `I003`) and all three are refuted, each by a family on which `Ing ≥ 0`; `I004` is the
+    refutation of the first. This is evidence about those three lemmas. It is not evidence
+    against `T1`. Two narrower statements are open: the weakening W1 inside `I004`, and Lemma P⁻
+    of `I005` for states with classical `C` and `Ing < 0`.
+  - What accumulates is the set of states on which the bound, or the Zhang–Yeung inequality, is
+    proven: three faces of the triple `A, B, C`, and classes with classical labels. These are
+    arguments in words. Nothing is in Lean yet.
+  - The direction of the copy is a choice the earlier lemmas did not have, and it helps on the
+    two refuting families of `lab-2`, which lie on the face where copying `B` over `AC` works
+    (`I006`). It does not help on the family of `I004`: `Ψ_k` is symmetric in `A`, `B` and `C`
+    and has `I(A:B|C)` close to one bit at `k = 25`, so the same obstruction applies whichever
+    system is copied (the record's reviewer pointed this out).
+- **Decisions and why:**
+  - `I001` moves to `refuted` as a route; its proven claims stand.
+  - Four sources added, [P113] to [P116], from the texts and attacks.
+  - The briefs for writers now carry the rule on deleting files: one writer removed a
+    regenerable cache folder in its own scratch folder outright.
+- **Next (`lab-4`), the director's proposal:** a family with `Ing > 0` already defeats copies in
+  all three directions under `E1`'s budget (`Ψ_k`). The open question is the other half: does a
+  state with `Ing < 0` defeat all three directions under a budget charged as in W1, or does
+  every such state admit a cheap copy in at least one direction? Beside it, and independent of it: the exact identities the round's
+  proofs rest on are finite claims, so they can be the first objects sent to the Lean referee.
 
 ## lab-2: the first round of proof routes (done, 2026-12-03)
 
