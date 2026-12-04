@@ -177,7 +177,7 @@
   <tr><td>The open problem stated in Lean, which no public source has</td><td><span class="state idle">○ waiting</span></td></tr>
   <tr><td>How the stability curve changes with size, with its error</td><td><span class="state idle">○ waiting</span></td></tr>
   <tr><td>A stability bound proven for a <span data-tip="States where C is linked to A and B only through classical labels, and states with one defect exactly zero. Three models each proved it apart on their own class of such states, and none of the three attacks, by two models, broke it. Only one route covers the case of one defect exactly zero. A second round added every state in which A and B are independent given C, with a straight-line bound. Part of this is prior work. It is an argument in words until Lean accepts it." tabindex="0">restricted class of states</span></td><td><span class="state run">◐ attacked</span></td></tr>
-  <tr><td>A proof route shown, with a reason, <span data-tip="Four lemmas that reduce the bound to copying the system C have been proposed, and all four are refuted, each by an explicit family of states that obeys the target bound. That closes those four lemmas only." tabindex="0">not to work</span></td><td><span class="state done">● done</span></td></tr>
+  <tr><td>A proof route shown, with a reason, <span data-tip="Three general lemmas that reduce the bound to copying the system C have been proposed, and all three are refuted, each by an explicit family of states that obeys the target bound. That closes those three lemmas only." tabindex="0">not to work</span></td><td><span class="state done">● done</span></td></tr>
 </table>
 
 <h2>What we believe, and how well we guess</h2>
@@ -187,13 +187,13 @@
   <tr><td>The same, after the survey <span class="small">(not registered; for the reader)</span><div class="bar"><i style="width:65%"></i></div></td><td class="num">0.65</td></tr>
   <tr><td>A proof for a <span data-tip="The class must contain states that are not classical, not stabilizer and not Gaussian, and at least one state where the Ingleton expression is negative. Otherwise the bound holds for free and nothing has been shown." tabindex="0">restricted class of states</span> survives attack by 23 December 2026 <span class="small">(yes, on 3 December)</span><div class="bar"><i style="width:30%"></i></div></td><td class="num">0.30</td></tr>
   <tr><td>Two of the first three routes, written apart, stall on the same lemma <span class="small">(no: the same step, three different lemmas)</span><div class="bar"><i style="width:50%"></i></div></td><td class="num">0.50</td></tr>
-  <tr><td>The last lemma standing is refuted, and the refutation survives attack <span class="small">(yes)</span><div class="bar"><i style="width:30%"></i></div></td><td class="num">0.30</td></tr>
-  <tr><td>The bound is proven for every state with a classical third system <span class="small">(no)</span><div class="bar"><i style="width:10%"></i></div></td><td class="num">0.10</td></tr>
-  <tr><td>A claim marked proven is broken by its attack <span class="small">(yes)</span><div class="bar"><i style="width:40%"></i></div></td><td class="num">0.40</td></tr>
+  <tr><td>The last lemma standing is refuted, and the refutation survives attack <span class="small">(yes; final on 10 December)</span><div class="bar"><i style="width:30%"></i></div></td><td class="num">0.30</td></tr>
+  <tr><td>A proof of the bound for every state with a classical third system, or for every state with classical third and fourth systems, survives attack <span class="small">(no so far; final on 10 December)</span><div class="bar"><i style="width:10%"></i></div></td><td class="num">0.10</td></tr>
+  <tr><td>A claim marked proven is broken by its attack <span class="small">(yes; final on 10 December)</span><div class="bar"><i style="width:40%"></i></div></td><td class="num">0.40</td></tr>
   <tr><td>Lean accepts such a restricted proof by 2 March 2027<div class="bar"><i style="width:10%"></i></div></td><td class="num">0.10</td></tr>
   <tr><td>Lean accepts the <span data-tip="The bound that excludes R7. After Lean accepts it, the exclusion itself, a second proof checker and a person's reading of the statement still remain before the lab calls the problem settled." tabindex="0">full bound</span> by 2 March 2027<div class="bar"><i style="width:3%"></i></div></td><td class="num">0.03</td></tr>
   <tr><td>Someone outside this lab settles the bound or the problem by 2 March 2027<div class="bar"><i style="width:10%"></i></div></td><td class="num">0.10</td></tr>
-  <tr><td><span data-tip="The mean squared error of the eleven yes-or-no forecasts resolved so far. 0 is perfect; always saying 0.5 scores 0.25." tabindex="0">Brier score</span> so far, on 11 forecasts</td><td class="num">0.1780</td></tr>
+  <tr><td><span data-tip="The mean squared error of the eleven yes-or-no forecasts resolved so far. 0 is perfect; always saying 0.5 scores 0.25." tabindex="0">Brier score</span> so far, on 11 forecasts, three of them provisional</td><td class="num">0.1780</td></tr>
 </table>
 
 <h2>What could stop us</h2>
@@ -202,7 +202,7 @@
   <tr><td>Small versus relatively small</td><td>The quantum tools for "nearly zero" work when a quantity is small in bits. Here it only has to be small next to the size of the state.</td></tr>
   <tr><td>Others are faster</td><td>On 2 December 2026 an independent researcher published the refutation of the 2004 conjecture, distances to both corners with purifiers up to size 16, and an exponent for a closely related curve. Two of our planned first results were theirs, or nearly, within the day. That work proposes no proof route.</td></tr>
   <tr><td>A search that fools us</td><td>In 2026 a search called three corners of a related problem unreachable. Small explicit examples reached all three within months.</td></tr>
-  <tr><td>Copying keeps failing</td><td>Every lemma tried so far that reduces the bound to copying one system has been refuted within a day, each time by states that needed no copy. The proofs that survive are on special faces and classes, and nothing is in Lean yet.</td></tr>
+  <tr><td>Copying keeps failing</td><td>The three general lemmas tried so far that reduce the bound to copying one system were each refuted within a day, each time by states that needed no copy. The proofs that survive are on special faces and classes, and nothing is in Lean yet.</td></tr>
   <tr><td>The odds</td><td>The problem has been open for about twenty years. Settling it in thirteen weeks is unlikely; the stepping stones are the probable yield.</td></tr>
 </table>
 
