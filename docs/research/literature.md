@@ -114,6 +114,10 @@ Literature through 2 December 2026. [Source register and reading depths](papers.
 [P110]: papers.md#p110
 [P111]: papers.md#p111
 [P112]: papers.md#p112
+[P113]: papers.md#p113
+[P114]: papers.md#p114
+[P115]: papers.md#p115
+[P116]: papers.md#p116
 
 ## The problem, stated exactly
 
@@ -285,7 +289,7 @@ These are dated public contributions. A listed paper establishes activity on its
 * **Limits of negative findings.** I found no published all-dimension separation of $Q_4$ from $B_4$, no approximating sequence for either exceptional ray, no public normed best-distance table, and no definite attribution for all candidates in Winter’s “few others.” Classical catalogue entries and their permutations are referenced by family and theorem rather than counted as individually tested quantum claims. A source count cannot certify completeness for unpublished work, private searches, or the unenumerated classical inequalities. [P003] [P004] [P005] [P011] [P014] [P015] [P018] [P057] [P060]
 * **Independent checks.** The five-atom witness includes an elementary exact sign check and the project reports a Lean formalization. I inspected the written certificate and the source equation. I did not execute the Lean project, rerun state optimizations or reproduce the six-region graph enumerations. The named independent graph verification comes from the deposit and Bruneton’s separate record. [P012] [P047] [P048] [P049] [P063] [P064] [P065]
 
-**Reading count.** The [register](papers.md) contains **106 sources**, of which **12 were read in full**. Full reads include four mathematical papers, one workshop slide deck and seven catalogue or project pages. Of the other 94, 89 were read in part and five were reached only through citations. Two more sources, P107 and P108, were added on 2 December 2026 after review and read in part, which makes 108. Four more, P109 to P112, were added on 3 December 2026 from the attacks of the first proof round (three read in part, one reached only through citations), which makes 112. [P004] [P005] [P007] [P011] [P049] [P056] [P059] [P060] [P061] [P062] [P063] [P064]
+**Reading count.** The [register](papers.md) contains **106 sources**, of which **12 were read in full**. Full reads include four mathematical papers, one workshop slide deck and seven catalogue or project pages. Of the other 94, 89 were read in part and five were reached only through citations. Two more sources, P107 and P108, were added on 2 December 2026 after review and read in part, which makes 108. Four more, P109 to P112, were added on 3 December 2026 from the attacks of the first proof round (three read in part, one reached only through citations), which makes 112. Four more, P113 to P116, were added the same day from the second proof round, read at the level of the abstract, which makes 116. [P004] [P005] [P007] [P011] [P049] [P056] [P059] [P060] [P061] [P062] [P063] [P064]
 
 **Three facts that change the research strategy (my reading).**
 
