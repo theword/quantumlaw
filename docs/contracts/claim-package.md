@@ -9,11 +9,24 @@ A claim is a folder with two files:
 
 | File | Written by | Rule |
 | --- | --- | --- |
-| `Statement.lean` | a person, or approved by one | holds every definition the claim needs and exactly one sealed proposition. Once approved it is frozen: its SHA-256 is recorded and any change is a new claim |
+| `Statement.lean` | anyone, a model included | holds every definition the claim needs and exactly one sealed proposition. Once registered it is frozen: its SHA-256 is recorded and any change is a new claim with a new id. A verdict on it counts only at the level at which the statement was approved (next section) |
 | `Proof.lean` | anyone, a model included | may import the statement and nothing else. It defines one term whose type is the sealed proposition |
 
 A finite claim (integers and fractions only) needs core Lean and nothing more. An analytic claim
 names the Mathlib commit it is checked against.
+
+## Who approved the statement
+
+The kernel checks that a proof proves a statement. It cannot check that the statement says what
+the lab means by it, so someone has to read the statement, and the record says who did.
+
+| Level | Means | Enough for |
+| --- | --- | --- |
+| `person` | a person read the exact file with that hash, against the claim in words, and says it states the claim | everything. It is required for the theorem of the definition of done and for any result the lab reports outside itself as proven |
+| `reading` | a model that did not write the file read it against the claim in words and its source, and its reading is filed in the lab record | a finite stepping stone inside the lab. Every report of it says "statement read by a model, not approved by a person" |
+| (none) | nobody other than the writer has read it | nothing. A `proven` on it is recorded and does not count |
+
+A level is given to one hash. A changed statement starts again with none.
 
 ## What the referee does
 
@@ -40,6 +53,7 @@ One JSON object per check, appended to the lab's events:
 | --- | --- |
 | `claim` | the claim's id (`L<nnn>`) |
 | `statement_sha256`, `proof_sha256` | exactly what was checked |
+| `statement_approval` | `person` or `reading`, with where the approval or the reading is filed; empty when there is none |
 | `result` | one word: `proven`, `denied` (it does not compile or does not prove the statement), `foul` (it broke a rule above), or `timeout` |
 | `axioms` | the axioms the proof rests on |
 | `toolchain`, `mathlib` | the Lean version, and the Mathlib commit for an analytic claim |
@@ -49,7 +63,8 @@ One JSON object per check, appended to the lab's events:
 
 ## Rules for the lab
 
-- Only `proven` counts, and only for the exact statement hash it names.
+- Only `proven` counts, only for the exact statement hash it names, and only at the approval
+  level that hash has.
 - A `foul` is recorded and kept: it is a test case for the referee.
 - A result that matters is called independently verified only when `second_kernel` is filled: a
   kernel written separately from Lean's own has accepted the same exported proof.
