@@ -243,7 +243,7 @@ quantumlaw/
 | `docs/labs/` | the lab record, and one page per lab | registered rows are never edited |
 | `ideas/` | one Markdown file per idea, named by its id | a refuted idea stays, with its counterexample |
 | `lean/finite/` | claims that need integers and fractions only, one folder per claim | imports nothing outside core Lean, so any core-Lean referee can check it; a `Statement.lean` is frozen by its hash in `docs/labs/` |
-| `lean/controls/` | packages that are wrong on purpose, one folder per control | a control is registered with its expected result before it is sent; a `proven` on one suspends every `proven` of that referee |
+| `lean/controls/` | packages that are wrong on purpose, one folder per control | a control is registered with its expected result before it is sent; a `proven` on one voids every `proven` of that referee version (`docs/contracts/claim-package.md`, "Controls") |
 | `lean/analytic/` | claims about every quantum state | pins its Mathlib commit; holds the frozen statement file |
 | `search/` | numerical code (Python: uv, `ruff format`, `ruff check`, `mypy --strict`) | writes events, never the registry |
 
