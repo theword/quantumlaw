@@ -17,8 +17,8 @@ new.
 
 ## lab-5: the finite claims in Lean (verdicts in, 2026-12-04; closes 2026-12-17)
 
-Every result in this entry is at the level **statement read by a model, not approved by a
-person**.
+The 24 statements that satisfy rows are at the level **statement read by a model, not approved
+by a person**. The seven statements they replaced have no approval level.
 
 - **Ran:** one model wrote 24 claim packages in core Lean from the six idea files, without
   running Lean. A second model read every statement against its row and its source. The first
@@ -51,12 +51,13 @@ person**.
   `F5-6` (0.97) occurred.
 - **What it means:**
   - The lab has its first facts checked in Lean. They are a stepping stone and are called one:
-    the algebra under the arguments holds. No claim about quantum states is in Lean, no second
+    the 24 registered integer propositions hold. Algebra in the idea files that no row states is
+    not covered (finding `F10` is about one such comparison). No claim about quantum states is in Lean, no second
     kernel has run, and no person has approved a statement, so nothing here is reported
     outside the lab as proven.
   - The director's judgment was wrong in one direction. `F5-1` at 0.40 and `F5-3` at 0.35
     expected Lean written without a compiler to fail often. It did not fail once in 31
-    packages, with proofs up to 13,335 characters. For linear facts over the integers, closed
+    packages, with proofs up to 13,322 characters. For linear facts over the integers, closed
     by `omega` after unfolding, the risk was in the statement (7 of 24) and not in the proof
     (0 of 31). The next forecast about a formalization puts its doubt there.
   - The pipeline now exists end to end and can be reused: write without a compiler, read by a
@@ -68,7 +69,8 @@ person**.
   - No idea changes state. `formalizing` means an idea's lemmas are being written in Lean, and
     only the finite facts under the ideas were. Each idea's History names its checked facts.
   - Two fields of the contract are not filled by this referee: the axioms a proof uses, and the
-    limits of a check. The rows say `null` and the register says what is known instead. A
+    limits of a check. The rows say `null` for the axioms and have no field for the limits; the register gives the
+    limits as the referee's operator reports them for that version. A
     referee that reports both is wanted before any result that matters.
 - **Next:** on 2026-12-10, the outcomes of `F3-1` to `F3-4`. On 2026-12-17, `C5-1` and the
   forecasts of this lab. The nine confirmed findings become dated corrections in the idea

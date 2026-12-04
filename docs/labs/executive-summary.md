@@ -45,7 +45,8 @@ all three directions when the budget is charged against the loss of `Ing`?
 `lab-5` put the exact finite facts behind the two rounds into core Lean: 24 registered rows, 31
 statements (seven were replaced after a second model found they did not state their rows), 31
 of 31 `proven` on the first check. The same referee refused the lab's known-bad controls
-(`experiments.md`, "Referee controls"). What that buys: the algebra under the arguments is no
-longer a place where an error can hide. What it does not buy: every analytic step, the ones
+(`experiments.md`, "Referee controls"). What that buys: those 24 integer propositions are
+checked. What it does not buy: algebra in the idea files that no row states is unchecked
+(finding `F10` of `lab-5.md` is about one such comparison in `I004`); every analytic step, the ones
 about quantum states, is still in words; no second kernel has run; and no person has approved a
 statement, so none of this is reported outside the lab as proven.

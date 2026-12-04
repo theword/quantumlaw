@@ -207,7 +207,7 @@ Each lab (one question, one registered plan, one write-up) leaves its record in 
 | File | Written | What it is |
 | --- | --- | --- |
 | `experiments.md` | before a run | the register: id, question, claims, forecasts with probabilities, the rule that decides, the state, the verdict. Rows are never deleted |
-| `lab-events.jsonl` | by the code, while it runs | every fact as it lands. Append-only: a correction is a new row |
+| `lab-events.jsonl` | by the code, while it runs | every fact as it lands, each row with the envelope of `docs/contracts/claim-package.md` ("What comes out"). Append-only: a correction is a new row that names the one it replaces |
 | `lab-results.csv` | built from the events | one flat row per result. Never edited by hand |
 | `journal.md` | after a run | one dated entry per lab: Ran, Found, forecasts against results, What it means, Next |
 | `executive-summary.md` | rewritten each lab | one page: where we stand, the best trusted result, the next question. Read it first |

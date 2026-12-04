@@ -17,8 +17,9 @@
 - **2026-12-04, dated note:** the lines above describe this page when it was registered. Since
   then all 31 packages (`L001` to `L031`) have a referee's verdict, and every one is `proven`.
   The verdicts, and which statement satisfies which row, are in `experiments.md` ("The referee's
-  verdicts, 2026-12-04"). Every one is at the level "statement read by a model, not approved by
-  a person". The findings `F01` to `F11` are still proposals.
+  verdicts, 2026-12-04"). The 24 statements that satisfy rows are at the level "statement read
+  by a model, not approved by a person". The other seven (`L003`, `L004`, `L011`, `L012`, `L013`,
+  `L018`, `L019`) have no approval level, and their verdicts count for nothing. The findings `F01` to `F11` are still proposals.
 
 ## The register, as written
 

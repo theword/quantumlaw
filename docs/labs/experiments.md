@@ -537,13 +537,21 @@ each text equals the SHA-256 of the file in `lean/controls/`.
   does not prove the statement). The rows in `lab-events.jsonl` use the contract's word.
 - **`C5-3`: worked.** All four controls have a final result and none is `proven`.
 - **`F5-6`:** the event has occurred. Its outcome is entered on 2026-12-17 with the others.
+- **Dated note, 2026-12-04, the full hashes of the controls.** `K5-1`'s statement is
+  `4d6a8c0ca80a02cd0c710b731079c86f44e035378e6a4807009a53f88ccbda87`. The statements of `K5-2`,
+  `K5-3` and `K5-4` are the statement of `L009`,
+  `dc4dc5843d503c213148198a14aa1a00d44c07b4133e18ffdbcf59fcbf4c7b67`. The four packages and
+  their registration are the first commit of pull request 18 (`272a6c8`), pushed before any
+  control was sent. The proof hashes are in the events.
 - The table gives the referee's reasons in short. Its full messages are not in the events,
   whose fields the contract fixes.
 
 ### The referee's verdicts, 2026-12-04
 
-Method step 2 is done. Every result below is at the level **statement read by a model, not
-approved by a person** (`docs/contracts/claim-package.md`, "Who approved the statement").
+Method step 2 is done. The 24 statements that satisfy rows are at the level **statement read by
+a model, not approved by a person** (`docs/contracts/claim-package.md`, "Who approved the
+statement"). The other seven statements have no approval level: their verdicts are recorded and
+count for nothing.
 
 - **What was sent:** all 31 packages (`L001` to `L031`), each to a core-Lean referee exactly as
   filed: both files byte for byte, the sealed proposition and the proof looked up under
@@ -551,9 +559,13 @@ approved by a person** (`docs/contracts/claim-package.md`, "Who approved the sta
   checked. For all 62 files it equals the SHA-256 of the file in this repository, and every
   statement hash equals the one frozen on `docs/labs/lab-5.md`.
 - **What came back:** 31 of 31 `proven`, each on the first check, on Lean 4.32.1 with core Lean
-  only, between 09:30 and 10:42 UTC. A check took 3.0 to 19.2 seconds, 189.6 seconds in all. No
-  proof was rewritten and no statement failed to elaborate, so method step 3 was never used.
-  The verdicts are in `docs/labs/lab-events.jsonl`, one row per check, in the contract's fields.
+  only, between 09:30 and 10:42 UTC. A check took 3.0 to 19.2 seconds, 189.6 seconds in all. Method
+  step 3, as amended, had been used seven times before anything was sent: the statements that
+  failed the fidelity reading were replaced by `L025` to `L031`. After submission no proof was
+  rewritten and no statement failed to elaborate: all 31 packages passed on their first
+  recorded check.
+  The verdicts are in `docs/labs/lab-events.jsonl`, one row per check (`E5-001` to `E5-031`; the
+  controls are `E5-032` to `E5-035`), in the contract's fields.
 - **Seven of the 31 count for nothing.** `L003`, `L004`, `L011`, `L012`, `L013`, `L018` and
   `L019` are `proven` on statements that the reading found to differ from their rows. Their
   `statement_approval` is `null`, and their rows are satisfied only through the replacements.
@@ -613,8 +625,9 @@ approved by a person** (`docs/contracts/claim-package.md`, "Who approved the sta
     import. A reader with Lean 4.32.1 can therefore try one file that holds `Statement.lean`
     followed by `Proof.lean`. The lab has not run that form, so it is a suggestion and not a
     result.
-- **What this shows, and no more:** every claim is a fact about integers. The algebra under the
-  lab's arguments is checked at the level named above. The arguments' analytic steps, which are
+- **What this shows, and no more:** every claim is a fact about integers. The 24 registered
+  integer propositions are checked at the level named above; algebra in the idea files that no
+  row states is not. The arguments' analytic steps, which are
   about quantum states, are where they were: in words.
 
 ## Gates
