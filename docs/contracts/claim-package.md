@@ -22,11 +22,12 @@ the lab means by it, so someone has to read the statement, and the record says w
 
 | Level | Means | Enough for |
 | --- | --- | --- |
-| `person` | a person read the exact file with that hash, against the claim in words, and says it states the claim | everything. It is required for the theorem of the definition of done and for any result the lab reports outside itself as proven |
-| `reading` | a model that did not write the file read it against the claim in words and its source, and its reading is filed in the lab record | a finite stepping stone inside the lab. Every report of it says "statement read by a model, not approved by a person" |
-| (none) | nobody other than the writer has read it | nothing. A `proven` on it is recorded and does not count |
+| `person` | a person who knows the field read the exact file with that hash, against the claim in words, and says it states the claim | every use. It is required for the theorem of the definition of done and for any result the lab reports outside itself as proven |
+| `reading` | a model that did not write the file read it against the claim in words and its source, and its filed reading affirms that the file with that hash states the claim, no more and no less | a finite stepping stone inside the lab. Every report of it, the idea's file included, says "statement read by a model, not approved by a person" |
+| (none) | nobody other than the writer has read it, or a reading found a difference or could not decide | nothing. A `proven` on it is recorded and does not count |
 
-A level is given to one hash. A changed statement starts again with none.
+A level is given to one hash. A changed statement starts again with none. A reading that finds a
+difference, or cannot decide, is kept as evidence and gives no level.
 
 ## What the referee does
 
@@ -53,7 +54,7 @@ One JSON object per check, appended to the lab's events:
 | --- | --- |
 | `claim` | the claim's id (`L<nnn>`) |
 | `statement_sha256`, `proof_sha256` | exactly what was checked |
-| `statement_approval` | `person` or `reading`, with where the approval or the reading is filed; empty when there is none |
+| `statement_approval` | `null` when there is none; otherwise an object with `level` (`person` or `reading`) and `record` (the path, in the lab record, of the approval or the reading, which names the full statement hash) |
 | `result` | one word: `proven`, `denied` (it does not compile or does not prove the statement), `foul` (it broke a rule above), or `timeout` |
 | `axioms` | the axioms the proof rests on |
 | `toolchain`, `mathlib` | the Lean version, and the Mathlib commit for an analytic claim |

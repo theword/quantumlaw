@@ -113,9 +113,11 @@ The lab is built around a different shape of proof:
 - **Ideas** are written by language models and by people. An idea is a claim plus a route to prove
   it. It is worth nothing until the referee accepts it.
 - **The referee** is Lean 4. It is the only engine whose "yes" counts.
-  - **The frozen statement file** holds the exact theorems the lab is trying to prove. A person
-    approves it; agents never edit it. A proof counts only against that file, so nobody can win by
-    quietly proving something easier.
+  - **The frozen statement file** holds the exact theorems the lab is trying to prove: the final
+    target. A person who knows the field approves it; agents never edit it. A proof counts only
+    against that file, so nobody can win by quietly proving something easier. A finite stepping
+    stone has its own frozen statement, which may count inside the lab on a model's reading
+    (`docs/contracts/claim-package.md`, "Who approved the statement").
   - **A model's Lean file is hostile code.** Lean can run arbitrary programs while it compiles.
     Model-written Lean compiles only inside a sandbox that holds no secrets and no network.
   - **Two kinds of claim, two referees.** The problem splits into a finite half and an analytic
@@ -173,7 +175,7 @@ An idea is one file in `ideas/`, started from `ideas/TEMPLATE.md`, and is in one
 | ○ `proposed` | written down, not yet attacked | `attacked`, `refuted` (its first attack supplies a counterexample or a flaw), `parked` |
 | ◐ `attacked` | another model has criticized it and it survived | `formalizing`, `refuted`, `parked` |
 | ◐ `formalizing` | its lemmas are being written in Lean | `proven`, `refuted`, `parked` |
-| ● `proven` | every lemma is accepted by the referee | (final) |
+| ● `proven` | every lemma is accepted by the referee on a statement approved for that use (`docs/contracts/claim-package.md`, "Who approved the statement"); where the approval is a model's reading, the idea's file says so | (final) |
 | ✕ `refuted` | a counterexample or a flaw is recorded, with its source | (final) |
 | ◆ `parked` | set aside, with the reason and what would revive it | `proposed` |
 
