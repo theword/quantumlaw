@@ -15,6 +15,67 @@ new.
 | --- | --- |
 | 11 (four provisional until 2026-12-10) | 0.1780 |
 
+## lab-5: the finite claims in Lean (verdicts in, 2026-12-04; closes 2026-12-17)
+
+The 24 statements that satisfy rows are at the level **statement read by a model, not approved
+by a person**. The seven statements they replaced have no approval level.
+
+- **Ran:** one model wrote 24 claim packages in core Lean from the six idea files, without
+  running Lean. A second model read every statement against its row and its source. The first
+  model wrote seven replacements for the statements that differed, and the second affirmed all
+  seven. All 31 packages went, byte for byte, to a core-Lean referee. Four packages that are
+  wrong on purpose went to the same referee as controls, registered before they were sent.
+- **Found:**
+  - **31 of 31 packages `proven`, each on the first check.** All 24 registered rows are
+    satisfied: 17 by their own statement, 7 by a replacement. These are the integer identities,
+    the sum-of-CMI certificates and the arithmetic on the two unreached corners that the texts
+    of `I001` to `I006` use.
+  - **The reading caught what the kernel could not.** 7 of the first 24 statements did not
+    state their rows: five required more than the row says (the extra values were true), two
+    required less (a rank claim without its witness). The referee says `proven` on all seven.
+    A kernel checks that a proof proves what is written. Only a reader can say whether what is
+    written is the claim.
+  - **The controls.** The same referee refused all four known-bad packages, each on the first
+    check: a false statement and a proof of another claim were `denied`, a `sorry` and an
+    added axiom were `foul` (`C5-3`: worked). Four controls show four refusals and no more.
+  - **61, where `I004` files 62.** `L031` is `proven`: with the bounds of `I004` on `J` and
+    `t`, the two budgets conflict at `k = 61` and at no positive `k` below it. The reader
+    checked those bounds against the idea file. This supports the writer's finding `F03`; the
+    idea file is not corrected here.
+  - **The writer's eleven findings** (`C5-2`): the reader confirms eight, confirms one (`F04`)
+    as a fault of wording only, finds one (`F07`) already corrected in the record, and cannot
+    decide one (`F08`) without the external paper. They remain proposals.
+- **Forecasts against results** (events so far; the outcomes and the score are entered on
+  2026-12-17): `F5-1` (0.40) the event has occurred; `F5-2` (0.07) it has not; `F5-3` (0.35)
+  occurred, 24 of 24 where the event needed 12; `F5-4` (0.50) occurred; `F5-5` (0.70) occurred;
+  `F5-6` (0.97) occurred.
+- **What it means:**
+  - The lab has its first facts checked in Lean. They are a stepping stone and are called one:
+    the 24 registered integer propositions hold. Algebra in the idea files that no row states is
+    not covered (finding `F10` is about one such comparison). No claim about quantum states is in Lean, no second
+    kernel has run, and no person has approved a statement, so nothing here is reported
+    outside the lab as proven.
+  - The director's judgment was wrong in one direction. `F5-1` at 0.40 and `F5-3` at 0.35
+    expected Lean written without a compiler to fail often. It did not fail once in 31
+    packages, with proofs up to 13,322 characters. For linear facts over the integers, closed
+    by `omega` after unfolding, the risk was in the statement (7 of 24) and not in the proof
+    (0 of 31). The next forecast about a formalization puts its doubt there.
+  - The pipeline now exists end to end and can be reused: write without a compiler, read by a
+    model that did not write, replace under a new id, referee, controls.
+- **Decisions and why:**
+  - Controls are a standing part of any lab that uses a referee (`K<n>-<k>`, `lean/controls/`).
+    A record in which everything is `proven` cannot be told apart from a referee that accepts
+    everything, unless the same referee is seen to refuse.
+  - No idea changes state. `formalizing` means an idea's lemmas are being written in Lean, and
+    only the finite facts under the ideas were. Each idea's History names its checked facts.
+  - Two fields of the contract are not filled by this referee: the axioms a proof uses, and the
+    limits of a check. The rows say `null` for the axioms and have no field for the limits; the register gives the
+    limits as the referee's operator reports them for that version. A
+    referee that reports both is wanted before any result that matters.
+- **Next:** on 2026-12-10, the outcomes of `F3-1` to `F3-4`. On 2026-12-17, `C5-1` and the
+  forecasts of this lab. The nine confirmed findings become dated corrections in the idea
+  files, each through its own review. The lab's next question is unchanged: `lab-4`.
+
 ## lab-3: is the extension lemma true? (done, 2026-12-03)
 
 - **Ran:** three models, each alone and each with the record of `lab-2` open: one asked to refute

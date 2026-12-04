@@ -9,10 +9,11 @@ quantumlaw is an open lab with one question: **do four-party quantum states obey
 that does not follow from strong subadditivity?** It attacks the question with numerical search,
 language models that propose ideas, and the Lean 4 proof checker as the only judge.
 
-Status (2026-12-03): the survey is done and two rounds of ideas are filed and attacked. The first
-Lean claim packages are written (`lean/finite/`, 24 finite claims) and none is checked yet, so
-nothing is proven in Lean. There is no search code. The lab is time-boxed: it stops on
-**2027-03-02** whatever it has found, and writes down what it learned.
+Status (2026-12-04): the survey is done and two rounds of ideas are filed and attacked. The first
+Lean claims are checked: 24 finite facts under those ideas (`lean/finite/`), each `proven` by a
+core-Lean referee on a statement read by a model, not approved by a person. They are facts about
+integers. No claim about quantum states is in Lean. There is no search code. The lab is
+time-boxed: it stops on **2027-03-02** whatever it has found, and writes down what it learned.
 
 ## The objective
 
@@ -168,6 +169,7 @@ Every object has an id that never changes: a source `P<nnn>`, a corner `R<nnn>`,
 inequality `Q<nnn>`, a move `M<nnn>`, an idea `I<nnn>`, a lemma `L<nnn>`, a search strategy
 `S<nnn>`. The full table, and where each kind lives, is in `registry/conventions.md`. Labs, claims
 and forecasts are `lab-<n>`, `C<n>-<k>` and `F<n>-<k>`, registered in `docs/labs/experiments.md`.
+A referee control, a package known to be bad that the referee must refuse, is `K<n>-<k>`.
 
 An idea is one file in `ideas/`, started from `ideas/TEMPLATE.md`, and is in one state at a time:
 
@@ -205,7 +207,7 @@ Each lab (one question, one registered plan, one write-up) leaves its record in 
 | File | Written | What it is |
 | --- | --- | --- |
 | `experiments.md` | before a run | the register: id, question, claims, forecasts with probabilities, the rule that decides, the state, the verdict. Rows are never deleted |
-| `lab-events.jsonl` | by the code, while it runs | every fact as it lands. Append-only: a correction is a new row |
+| `lab-events.jsonl` | by the code, while it runs | every fact as it lands, each row with the envelope of `docs/contracts/claim-package.md` ("What comes out"). Append-only: a correction is a new row that names the one it replaces |
 | `lab-results.csv` | built from the events | one flat row per result. Never edited by hand |
 | `journal.md` | after a run | one dated entry per lab: Ran, Found, forecasts against results, What it means, Next |
 | `executive-summary.md` | rewritten each lab | one page: where we stand, the best trusted result, the next question. Read it first |
@@ -228,6 +230,7 @@ quantumlaw/
 ├── ideas/               what are we trying?       one file per idea, from TEMPLATE.md
 ├── lean/                what is proven?
 │   ├── finite/            core Lean only: one folder per claim, L<nnn>/Statement.lean and Proof.lean
+│   ├── controls/          known-bad packages the referee must refuse, K<n>-<k>/
 │   └── analytic/          Mathlib: the frozen statement file, the moves   planned
 └── search/              what do the numbers say?  planned, and gated
 ```
@@ -240,6 +243,7 @@ quantumlaw/
 | `docs/labs/` | the lab record, and one page per lab | registered rows are never edited |
 | `ideas/` | one Markdown file per idea, named by its id | a refuted idea stays, with its counterexample |
 | `lean/finite/` | claims that need integers and fractions only, one folder per claim | imports nothing outside core Lean, so any core-Lean referee can check it; a `Statement.lean` is frozen by its hash in `docs/labs/` |
+| `lean/controls/` | packages that are wrong on purpose, one folder per control | a control is registered with its expected result before it is sent; a `proven` on one voids every `proven` of that referee version (`docs/contracts/claim-package.md`, "Controls") |
 | `lean/analytic/` | claims about every quantum state | pins its Mathlib commit; holds the frozen statement file |
 | `search/` | numerical code (Python: uv, `ruff format`, `ruff check`, `mypy --strict`) | writes events, never the registry |
 
@@ -261,9 +265,10 @@ Nothing runs yet (2026-12-02).
 
 ## Test
 
-No tests yet (2026-12-02). When code exists: every piece of `search/` has unit tests with
-hand-computed answers and a golden regression fixture, and the referee has a test that a
-known-false statement is rejected and a `sorry` is refused.
+No test suite yet (2026-12-04): the repository holds no code. When code exists: every piece of
+`search/` has unit tests with hand-computed answers and a golden regression fixture. The referee
+is tested from outside by the controls in `lean/controls/`: a known-false statement, a `sorry`,
+a proof of another claim and an added axiom, each of which it must refuse.
 
 ## Deployment map
 
