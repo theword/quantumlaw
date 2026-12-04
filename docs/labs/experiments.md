@@ -298,6 +298,28 @@ dimensions were searched in `lab-2` without a violation, and a violation would b
 about quantum states in its own right. For `F3-4`: in `lab-2` no proven claim was broken, but
 this round asks for harder statements.
 
+### Amendments, 2026-12-03 (after review, before any text of the round was read)
+
+- **The proof domain is named.** As registered, `F3-2` and `C3-1` (b) could be met without new
+  work: take a state of `lab-2` with `Ing < 0`, append an independent classical bit to `C` and
+  encode it in `A` in two non-orthogonal states; the result is in `𝒞`, outside the three classes,
+  and the `lab-2` bound carries over by additivity. Therefore both now require a proof of `T1` on
+  **all of `𝒞`**, or on **all of `𝒞_cc`**, the states in which `C` and `D` are both classical and
+  `A`, `B` are arbitrary quantum systems. A proof on a smaller class does not count for them.
+- **`F3-2` is re-forecast for the named domain: 0.10.** The 0.15 above was given to the wider
+  event and is not scored.
+- **`C3-1`, a third way to work:** (c) an attack fails to break a complete written proof, for
+  every state, of `E1` at `m = 2`, or of `F_2 ≥ 0`, or of any linear inequality that R7 violates.
+- **`C3-1` is scored claim by claim.** `worked` if at least one claim of kind (a), (b) or (c)
+  survives its attack, even inside a text whose other claims are refuted. If a surviving proof
+  and a surviving refutation contradict each other on the same domain, `inconclusive` until one
+  of them is broken. `failed` if no claim of those kinds survives and every text's main claim is
+  refuted by its attack. Otherwise `inconclusive`.
+- **Added to the reasons for `F3-2`:** the journal's calculation for the locking family already
+  shows identical copies of a classical `C` within budget when `S(C|AB)` is small. What is open
+  on `𝒞` is the opposite regime, `S(C|AB)` large against `d1 + d2`, where a replica must be
+  conditionally independent given quantum `A` and `B`.
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a
