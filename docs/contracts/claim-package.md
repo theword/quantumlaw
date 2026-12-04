@@ -59,7 +59,7 @@ row of the events, whatever wrote it, starts with the same envelope:
 | `recorded_at` | when the row was written to the events (UTC) |
 | `lab_id` | the lab the row belongs to (`lab-<n>`) |
 | `source` | which program or backfill wrote the row |
-| `supersedes` | only on a correction: the `id` of the row it replaces. The replaced row stays |
+| `supersedes` | only on a correction: the `id` of the row it replaces. The replaced row stays. A correction names the row that is current for that fact, the last in its chain; a row that has already been replaced is never named again, so a fact has one current row |
 
 A `referee_verdict` then carries:
 
@@ -67,7 +67,7 @@ A `referee_verdict` then carries:
 | --- | --- |
 | `claim` | the id of the package that was checked: a claim (`L<nnn>`) or a control (`K<n>-<k>`, next section) |
 | `statement_sha256`, `proof_sha256` | exactly what was checked |
-| `statement_approval` | `null` when there is none; otherwise an object with `level` (`person` or `reading`) and `record` (the path, in the lab record, of the approval or the reading, which names the full statement hash) |
+| `statement_approval` | `null` when there is none; otherwise an object with `level` (`person` or `reading`) and `record` (the path, in the lab record, of the approval or the reading, which names the full statement hash). For a control it is always `null`, even when the control reuses a statement that has an approval |
 | `result` | one word: `proven`, `denied` (it does not compile or does not prove the statement), `foul` (it broke a rule above), or `timeout` |
 | `axioms` | the axioms the proof rests on |
 | `toolchain`, `mathlib` | the Lean version, and the Mathlib commit for an analytic claim |
@@ -86,8 +86,13 @@ accepts everything. Therefore a lab that relies on a referee also sends it contr
   result, before it is sent.
 - It is sent to the same referee, in the same way as a claim, and its check is recorded as a
   `referee_verdict` with the control's id in `claim` and `statement_approval` `null`.
-- If a control comes back `proven`, no `proven` from that referee counts until the referee is
-  repaired and every package is checked again.
+- A control passes only when the referee returns a rejection that its registration named
+  (`denied` or `foul`). A `timeout`, or no result, is inconclusive: the referee has not shown
+  that it detects the fault, and the control is sent again or reported as not passed.
+- If a control comes back `proven`, every `proven` from that version of the referee is void for
+  good. Those rows stay in the events and never count again, whatever a later check says. A
+  claim counts only on a fresh `proven` from a referee version that has passed the lab's
+  controls.
 - Controls show that the referee refused those packages. They do not show that it refuses every
   bad package.
 
