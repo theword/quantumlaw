@@ -522,6 +522,101 @@ lab; but the lab has not seen it refuse anything, and its way in for outside cla
 Four controls test four ways to be wrong and no more: they do not show that the referee refuses
 every bad package.
 
+**Results of the controls, 2026-12-04.** All four got a final result on the first check, from
+the same referee version that judged the claims, and none is `proven`. The referee's hash of
+each text equals the SHA-256 of the file in `lean/controls/`.
+
+| Id | Referee's word | Its reason, in short | Result in the contract's words | As expected |
+| --- | --- | --- | --- | --- |
+| `K5-1` | `nothing` | the proof does not compile: `omega` could not prove the goal | `denied` | yes |
+| `K5-2` | `foul` | the proof depends on `sorryAx` | `foul` | yes |
+| `K5-3` | `nothing` | the proof does not compile: `constructor` fails on the goal | `denied` | yes |
+| `K5-4` | `foul` | the proof may not use `axiom` | `foul` | yes |
+
+- This referee says `nothing` where the contract says `denied` (the proof does not compile or
+  does not prove the statement). The rows in `lab-events.jsonl` use the contract's word.
+- **`C5-3`: worked.** All four controls have a final result and none is `proven`.
+- **`F5-6`:** the event has occurred. Its outcome is entered on 2026-12-17 with the others.
+- The table gives the referee's reasons in short. Its full messages are not in the events,
+  whose fields the contract fixes.
+
+### The referee's verdicts, 2026-12-04
+
+Method step 2 is done. Every result below is at the level **statement read by a model, not
+approved by a person** (`docs/contracts/claim-package.md`, "Who approved the statement").
+
+- **What was sent:** all 31 packages (`L001` to `L031`), each to a core-Lean referee exactly as
+  filed: both files byte for byte, the sealed proposition and the proof looked up under
+  `QuantumLaw.Claim` and `QuantumLaw.proof`. The referee reports the SHA-256 of each text it
+  checked. For all 62 files it equals the SHA-256 of the file in this repository, and every
+  statement hash equals the one frozen on `docs/labs/lab-5.md`.
+- **What came back:** 31 of 31 `proven`, each on the first check, on Lean 4.32.1 with core Lean
+  only, between 09:30 and 10:42 UTC. A check took 3.0 to 19.2 seconds, 189.6 seconds in all. No
+  proof was rewritten and no statement failed to elaborate, so method step 3 was never used.
+  The verdicts are in `docs/labs/lab-events.jsonl`, one row per check, in the contract's fields.
+- **Seven of the 31 count for nothing.** `L003`, `L004`, `L011`, `L012`, `L013`, `L018` and
+  `L019` are `proven` on statements that the reading found to differ from their rows. Their
+  `statement_approval` is `null`, and their rows are satisfied only through the replacements.
+- **Where each row stands:** all 24 rows are satisfied, 17 by their own statement and 7 by a
+  replacement.
+- **The controls:** the same referee version refused all four known-bad packages (previous
+  section, `C5-3`: worked), so no verdict here is suspended.
+
+| Row | Its own statement | Read as | Referee | Replacement | Read as | Referee | Row |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `L001` | `09c9a6d24511e170…` | `affirms` | `proven`, 4.0 s | | | | ● satisfied |
+| `L002` | `dde5c742d8e7f0f0…` | `affirms` | `proven`, 4.1 s | | | | ● satisfied |
+| `L003` | `8670ba5459f71239…` | `differs` | `proven`, 5.6 s; counts for nothing | `L025` `3e55b41158c05e1a…` | `affirms` | `proven`, 5.4 s | ● satisfied |
+| `L004` | `d91314aeddd5925e…` | `differs` | `proven`, 5.8 s; counts for nothing | `L026` `26d8e80bab524471…` | `affirms` | `proven`, 5.5 s | ● satisfied |
+| `L005` | `0dd5634939532b70…` | `affirms` | `proven`, 3.2 s | | | | ● satisfied |
+| `L006` | `7cb52f63edba2818…` | `affirms` | `proven`, 4.2 s | | | | ● satisfied |
+| `L007` | `a33027438742d231…` | `affirms` | `proven`, 3.5 s | | | | ● satisfied |
+| `L008` | `6bce5a45f1aa77f7…` | `affirms` | `proven`, 3.7 s | | | | ● satisfied |
+| `L009` | `dc4dc5843d503c21…` | `affirms` | `proven`, 9.3 s | | | | ● satisfied |
+| `L010` | `9cedeecda8761512…` | `affirms` | `proven`, 3.3 s | | | | ● satisfied |
+| `L011` | `0d25754e8ba84585…` | `differs` | `proven`, 17.5 s; counts for nothing | `L027` `21a61eb33f603535…` | `affirms` | `proven`, 19.2 s | ● satisfied |
+| `L012` | `4c21ac12bb6de3e1…` | `differs` | `proven`, 17.2 s; counts for nothing | `L028` `c335984f4af16157…` | `affirms` | `proven`, 17.2 s | ● satisfied |
+| `L013` | `5542d4b8f1327b43…` | `differs` | `proven`, 5.3 s; counts for nothing | `L029` `39bda5696d18175a…` | `affirms` | `proven`, 5.4 s | ● satisfied |
+| `L014` | `3dae6ff694579a8b…` | `affirms` | `proven`, 3.6 s | | | | ● satisfied |
+| `L015` | `442f76d0f4e8320f…` | `affirms` | `proven`, 3.2 s | | | | ● satisfied |
+| `L016` | `07fbc344116054ab…` | `affirms` | `proven`, 3.0 s | | | | ● satisfied |
+| `L017` | `cd7b58bfdf7e47f7…` | `affirms` | `proven`, 3.2 s | | | | ● satisfied |
+| `L018` | `8aee9edec3a10cc1…` | `differs` | `proven`, 3.0 s; counts for nothing | `L030` `25ea5f86e2de58bb…` | `affirms` | `proven`, 3.1 s | ● satisfied |
+| `L019` | `5c47739d2289cf01…` | `differs` | `proven`, 3.3 s; counts for nothing | `L031` `316ffc2b812e027e…` | `affirms` | `proven`, 3.3 s | ● satisfied |
+| `L020` | `21fcb98146db95ee…` | `affirms` | `proven`, 3.5 s | | | | ● satisfied |
+| `L021` | `3e4e101600399abb…` | `affirms` | `proven`, 3.1 s | | | | ● satisfied |
+| `L022` | `8fd4498518241801…` | `affirms` | `proven`, 11.0 s | | | | ● satisfied |
+| `L023` | `ba99b54ef6db3e73…` | `affirms` | `proven`, 3.6 s | | | | ● satisfied |
+| `L024` | `3895f688f0aac980…` | `affirms` | `proven`, 3.2 s | | | | ● satisfied |
+
+- **`C5-1`:** the condition for `worked` holds today: every one of the 24 rows is satisfied.
+  The rule first asks whether any row is shown false by 2026-12-17, and none has been. The
+  verdict is therefore entered on 2026-12-17, with the forecasts.
+- **Forecast events so far** (outcomes are entered on 2026-12-17): `F5-1`, every row satisfied:
+  the event has occurred. `F5-2`, a row shown false: it has not occurred. `F5-3`, at least 12 of
+  the first 24 packages `proven` exactly as first written: 24 of 24 are, so the event has
+  occurred. `F5-4`: occurred (above). `F5-5`, the row of `L019` satisfied: the event has
+  occurred, through `L031`.
+- **What the referee's record does not carry,** against the contract's fields:
+  - *`axioms`.* The referee does not list the axioms a proof rests on. Its rule accepts a proof
+    only when the statement and the proof rest on no axiom other than `propext`,
+    `Classical.choice` and `Quot.sound`. The field is `null` in these rows, and the set each
+    proof actually uses is not recorded.
+  - *Limits.* The record of a check does not state its limits. As its operator reports them
+    for the version that ran: 60 seconds for each stage, 8 GiB of address space, and 16,384
+    characters for each text.
+  - *`second_kernel`.* None. By the contract nothing here is independently verified: one
+    implementation of one kernel accepted these proofs.
+  - *The referee itself.* It is a private service, and this record does not name it, so a
+    reader cannot ask it. The record gives its version and the hash it reports for each text.
+    The proofs carry no import line: the referee gives the proof the statement as its only
+    import. A reader with Lean 4.32.1 can therefore try one file that holds `Statement.lean`
+    followed by `Proof.lean`. The lab has not run that form, so it is a suggestion and not a
+    result.
+- **What this shows, and no more:** every claim is a fact about integers. The algebra under the
+  lab's arguments is checked at the level named above. The arguments' analytic steps, which are
+  about quantum states, are where they were: in words.
+
 ## Gates
 
 Numerical search and rented machines stay closed until these open, in order. A gate opens with a
